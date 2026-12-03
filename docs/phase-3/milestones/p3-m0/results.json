@@ -1,0 +1,717 @@
+{
+  "environment": "sandbox: 4 vCPU, 15 GB RAM, no GPU; Chromium 141 headless shell; Next.js 16.3.5 production build (SPIKES=1); PostgreSQL 16. Timings from isolated runs on a quiet server; a run of all spikes at once was up to ~2x slower.",
+  "chartsServerRenderResponsive": {
+    "bar": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "stacked-bar": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "line": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "stacked-line": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "area": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "stacked-area": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "pie": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "funnel": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "treemap": {
+      "shapes": 0,
+      "bytes": 524
+    },
+    "sunburst": {
+      "shapes": 0,
+      "bytes": 506
+    },
+    "sankey": {
+      "shapes": 0,
+      "bytes": 524
+    },
+    "scatter": {
+      "shapes": 0,
+      "bytes": 506
+    }
+  },
+  "chartsServerRenderFixedSize": {
+    "bar": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "stacked-bar": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "line": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "stacked-line": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "area": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "stacked-area": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "pie": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "funnel": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "treemap": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "sunburst": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "sankey": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    },
+    "scatter": {
+      "shapes": 0,
+      "texts": 0,
+      "bytes": 506
+    }
+  },
+  "chartsJsdom": {
+    "bar": {
+      "shapes": 1,
+      "texts": 1,
+      "bytes": 3646,
+      "ms": 644
+    },
+    "stacked-bar": {
+      "shapes": 1,
+      "texts": 1,
+      "bytes": 3651,
+      "ms": 327
+    },
+    "line": {
+      "shapes": 1,
+      "texts": 1,
+      "bytes": 4086,
+      "ms": 235
+    },
+    "stacked-line": {
+      "shapes": 1,
+      "texts": 1,
+      "bytes": 4083,
+      "ms": 246
+    },
+    "area": {
+      "shapes": 3,
+      "texts": 2,
+      "bytes": 4735,
+      "ms": 115
+    },
+    "stacked-area": {
+      "shapes": 1,
+      "texts": 1,
+      "bytes": 4083,
+      "ms": 98
+    },
+    "pie": {
+      "shapes": 5,
+      "texts": 0,
+      "bytes": 5454,
+      "ms": 60
+    },
+    "funnel": {
+      "shapes": 5,
+      "texts": 4,
+      "bytes": 3636,
+      "ms": 60
+    },
+    "treemap": {
+      "shapes": 5,
+      "texts": 5,
+      "bytes": 3061,
+      "ms": 42
+    },
+    "sunburst": {
+      "shapes": 9,
+      "texts": 8,
+      "bytes": 7643,
+      "ms": 43
+    },
+    "sankey": {
+      "shapes": 8,
+      "texts": 4,
+      "bytes": 3286,
+      "ms": 37
+    },
+    "scatter": {
+      "shapes": 6,
+      "texts": 7,
+      "bytes": 7567,
+      "ms": 108
+    }
+  },
+  "pdf": {
+    "launchMs": 124,
+    "chromium": "141.0.7390.37",
+    "reference": {
+      "first": {
+        "openMs": 568,
+        "readyMs": 432,
+        "pdfMs": 73,
+        "totalMs": 1074,
+        "bytes": 144641,
+        "requests": 29,
+        "blocked": []
+      },
+      "warm": [
+        {
+          "openMs": 453,
+          "readyMs": 377,
+          "pdfMs": 62,
+          "totalMs": 892,
+          "bytes": 144641,
+          "requests": 29,
+          "blocked": []
+        },
+        {
+          "openMs": 409,
+          "readyMs": 393,
+          "pdfMs": 81,
+          "totalMs": 883,
+          "bytes": 144641,
+          "requests": 29,
+          "blocked": []
+        },
+        {
+          "openMs": 378,
+          "readyMs": 346,
+          "pdfMs": 56,
+          "totalMs": 780,
+          "bytes": 144641,
+          "requests": 29,
+          "blocked": []
+        }
+      ]
+    },
+    "referenceAnalysis": {
+      "pages": 4,
+      "links": [
+        "https://example.com/pricing",
+        "https://example.com/pricing"
+      ],
+      "outline": [
+        "Executive summary",
+        "1. Section 1: regional performance",
+        "1.1 What changed",
+        "2. Section 2: regional performance",
+        "2.1 What changed"
+      ],
+      "tagged": true,
+      "imagePaints": 1,
+      "fonts": [
+        "AAAAAA+Geist-Regular                 CID TrueType      Identity-H       yes yes yes      4  0",
+        "BAAAAA+Geist-Bold                    CID TrueType      Identity-H       yes yes yes      5  0",
+        "AAAAAA+Geist-Regular                 CID TrueType      Identity-H       yes yes yes      6  0",
+        "CAAAAA+NotoSerif-Regular             CID TrueType      Identity-H       yes yes yes      7  0",
+        "DAAAAA+NotoSerif-Italic              CID TrueType      Identity-H       yes yes yes      8  0",
+        "EAAAAA+NotoSerif-Bold                CID TrueType      Identity-H       yes yes yes     11  0",
+        "FAAAAA+NotoSerif-Regular             CID TrueType      Identity-H       yes yes yes     12  0",
+        "DAAAAA+NotoSerif-Italic              CID TrueType      Identity-H       yes yes yes     13  0",
+        "CAAAAA+NotoSerif-Regular             CID TrueType      Identity-H       yes yes yes     14  0",
+        "CAAAAA+NotoSerif-Regular             CID TrueType      Identity-H       yes yes yes     15  0",
+        "GAAAAA+NotoSansDevanagari-Regular    CID TrueType      Identity-H       yes yes yes     16  0",
+        "HAAAAA+Geist-SemiBold                CID TrueType      Identity-H       yes yes yes     17  0",
+        "AAAAAA+Geist-Regular                 CID TrueType      Identity-H       yes yes yes     18  0",
+        "CAAAAA+NotoSerif-Regular             CID TrueType      Identity-H       yes yes yes     22  0"
+      ]
+    },
+    "hindiExtracted": true,
+    "ligaturesExtracted": true,
+    "type3Fonts": 0,
+    "outbound": {
+      "openMs": 479,
+      "readyMs": 447,
+      "pdfMs": 75,
+      "totalMs": 1002,
+      "bytes": 143659,
+      "requests": 30,
+      "blocked": [
+        "https://example.com/tracking.png"
+      ]
+    },
+    "long20": {
+      "openMs": 573,
+      "readyMs": 1061,
+      "pdfMs": 305,
+      "totalMs": 1939,
+      "bytes": 634703,
+      "requests": 28,
+      "blocked": [],
+      "pages": 23,
+      "charts": 20,
+      "imagePaints": 0,
+      "outlineEntries": 40,
+      "chromiumRssMb": 292
+    },
+    "long60": {
+      "openMs": 877,
+      "readyMs": 2170,
+      "pdfMs": 1148,
+      "totalMs": 4195,
+      "bytes": 1770238,
+      "requests": 28,
+      "blocked": [],
+      "pages": 68,
+      "charts": 60,
+      "imagePaints": 0,
+      "outlineEntries": 120,
+      "chromiumRssMb": 292
+    }
+  },
+  "pdfScale": [
+    {
+      "sections": 10,
+      "charts": 10,
+      "pages": 12,
+      "totalS": 1.7,
+      "openS": 0.6,
+      "chartsReadyS": 0.8,
+      "pdfS": 0.2,
+      "mb": 0.4,
+      "msPerPage": 139
+    },
+    {
+      "sections": 40,
+      "charts": 40,
+      "pages": 46,
+      "totalS": 3.7,
+      "openS": 0.9,
+      "chartsReadyS": 2,
+      "pdfS": 0.8,
+      "mb": 1.2,
+      "msPerPage": 81
+    },
+    {
+      "sections": 80,
+      "charts": 80,
+      "pages": 91,
+      "totalS": 6.7,
+      "openS": 1.2,
+      "chartsReadyS": 3.6,
+      "pdfS": 1.9,
+      "mb": 2.3,
+      "msPerPage": 74
+    },
+    {
+      "sections": 150,
+      "charts": 150,
+      "pages": 169,
+      "totalS": 16.1,
+      "openS": 1.8,
+      "chartsReadyS": 6.3,
+      "pdfS": 8,
+      "mb": 4.4,
+      "msPerPage": 95
+    }
+  ],
+  "editor": {
+    "charts": {
+      "svgSurfacesDrawn": 6,
+      "before": 2,
+      "afterInsert": 3,
+      "afterUndo": 2
+    },
+    "short": {
+      "keys": {
+        "n": 61,
+        "p50": 7.9,
+        "p95": 17.9,
+        "max": 18.4
+      },
+      "updates": {
+        "n": 61,
+        "p50": 3.5,
+        "p95": 5.7,
+        "max": 9.4
+      },
+      "boundaryMs": {
+        "n": 61,
+        "p50": 0.2,
+        "p95": 0.3,
+        "max": 0.6
+      },
+      "pagesEstimate": 4
+    },
+    "pagesEstimate20": 23,
+    "long100": {
+      "loadMs": 2479,
+      "keys": {
+        "n": 61,
+        "p50": 30.3,
+        "p95": 35.2,
+        "max": 47
+      },
+      "updates": {
+        "n": 61,
+        "p50": 24.5,
+        "p95": 29.1,
+        "max": 40.1
+      },
+      "boundaryMs": {
+        "n": 61,
+        "p50": 5.6,
+        "p95": 7.5,
+        "max": 8.1
+      },
+      "pagesEstimate": 115
+    },
+    "long100NoCharts": {
+      "loadMs": 366,
+      "keys": {
+        "n": 61,
+        "p50": 26.9,
+        "p95": 35.2,
+        "max": 40
+      },
+      "updates": {
+        "n": 61,
+        "p50": 22,
+        "p95": 29,
+        "max": 33.7
+      },
+      "boundaryMs": {
+        "n": 61,
+        "p50": 5.1,
+        "p95": 7.4,
+        "max": 7.8
+      },
+      "pagesEstimate": 76
+    },
+    "paste_word_raw": {
+      "nodes": {
+        "doc": 1,
+        "heading": 2,
+        "text": 45,
+        "paragraph": 15,
+        "table": 1,
+        "tableRow": 3,
+        "tableCell": 5,
+        "image": 1
+      },
+      "marks": {
+        "textStyle(fontFamily)": 8,
+        "bold": 3,
+        "link": 1,
+        "textStyle(fontFamily+fontSize+lineHeight)": 5,
+        "textStyle()": 3,
+        "textStyle(color)": 1,
+        "textStyle(backgroundColor)": 1,
+        "underline": 1,
+        "strike": 1,
+        "textStyle(fontSize)": 1,
+        "italic": 1,
+        "subscript": 1
+      },
+      "mergedCells": 1,
+      "strayMarkers": 6,
+      "dropped": null
+    },
+    "paste_word_normalised": {
+      "nodes": {
+        "doc": 1,
+        "heading": 2,
+        "text": 31,
+        "paragraph": 15,
+        "bulletList": 2,
+        "listItem": 5,
+        "orderedList": 1,
+        "table": 1,
+        "tableRow": 3,
+        "tableCell": 5
+      },
+      "marks": {
+        "bold": 3,
+        "link": 1,
+        "textStyle(color)": 1,
+        "highlight": 1,
+        "underline": 1,
+        "strike": 1,
+        "italic": 1,
+        "subscript": 1
+      },
+      "mergedCells": 1,
+      "strayMarkers": 0,
+      "dropped": [
+        "footnote",
+        "image (Word keeps pasted images in a temporary file the browser can't read; insert it with Image instead)"
+      ]
+    },
+    "paste_googleDocs_raw": {
+      "nodes": {
+        "doc": 1,
+        "heading": 2,
+        "text": 24,
+        "paragraph": 14,
+        "bulletList": 1,
+        "listItem": 5,
+        "orderedList": 1,
+        "hardBreak": 1,
+        "table": 1,
+        "tableRow": 2,
+        "tableCell": 4,
+        "image": 1
+      },
+      "marks": {
+        "textStyle(backgroundColor+color+fontFamily+fontSize)": 6,
+        "bold": 3,
+        "textStyle(color+fontFamily+fontSize)": 18,
+        "italic": 1,
+        "underline": 2,
+        "link": 1
+      },
+      "mergedCells": 0,
+      "strayMarkers": 0,
+      "dropped": null
+    },
+    "paste_googleDocs_normalised": {
+      "nodes": {
+        "doc": 1,
+        "heading": 2,
+        "text": 24,
+        "paragraph": 14,
+        "bulletList": 2,
+        "listItem": 5,
+        "orderedList": 1,
+        "hardBreak": 1,
+        "table": 1,
+        "tableRow": 2,
+        "tableCell": 4,
+        "image": 1
+      },
+      "marks": {
+        "bold": 3,
+        "italic": 1,
+        "underline": 2,
+        "link": 1,
+        "textStyle(color)": 2,
+        "highlight": 1,
+        "superscript": 1
+      },
+      "mergedCells": 0,
+      "strayMarkers": 0,
+      "dropped": [
+        "image from the web (to be copied into the account; not done in the spike)"
+      ]
+    }
+  },
+  "latencyAblation": {
+    "boundaries on (baseline)": {
+      "keyP50": 21.8,
+      "keyP95": 24.5,
+      "updateP50": 16.7,
+      "updateP95": 19.1,
+      "pages": 76
+    },
+    "boundaries off": {
+      "keyP50": 23,
+      "keyP95": 30.7,
+      "updateP50": 17.6,
+      "updateP95": 23.5,
+      "pages": 4
+    },
+    "boundaries off + content-visibility:auto": {
+      "keyP50": 9.1,
+      "keyP95": 15.4,
+      "updateP50": 6.6,
+      "updateP95": 9.7,
+      "pages": 4
+    },
+    "boundaries on + content-visibility:auto": {
+      "keyP50": 8.6,
+      "keyP95": 18.2,
+      "updateP50": 6,
+      "updateP95": 10.3,
+      "pages": 64
+    },
+    "boundaries on + content-visibility, every block rendered once (warm-up ms)": 1084,
+    "boundaries on + content-visibility, every block rendered once": {
+      "keyP50": 12.9,
+      "keyP95": 20.8,
+      "updateP50": 8.5,
+      "updateP95": 10.9,
+      "pages": 76
+    }
+  },
+  "docx": {
+    "export": {
+      "bytes": 60676,
+      "exportMs": 193,
+      "notes": [],
+      "libreOfficeConvertMs": 2724,
+      "opened": {
+        "pages": 4,
+        "has": {
+          "Executive summary": true,
+          "Total (merged cell)": true,
+          "See the pricing note": false,
+          "Page 2 of": true,
+          "तीसरी तिमाही में हर क्षेत्र में राजस्व बढ़ा।": true,
+          "Figure 1. A bar chart.": true
+        },
+        "firstPageHasRunningHead": false,
+        "secondPageHasRunningHead": true
+      }
+    },
+    "roundTrip": {
+      "original": {
+        "nodes": {
+          "heading": 5,
+          "paragraph": 73,
+          "bulletList": 2,
+          "orderedList": 2,
+          "taskList": 1,
+          "listItem": 10,
+          "blockquote": 1,
+          "table": 2,
+          "tableHeader": 8,
+          "tableCell": 38,
+          "image": 1,
+          "chart": 2,
+          "pageBreak": 1,
+          "horizontalRule": 1
+        },
+        "marks": {
+          "bold": 2,
+          "italic": 2,
+          "underline": 1,
+          "strike": 1,
+          "subscript": 2,
+          "superscript": 2,
+          "link": 2,
+          "highlight": 2,
+          "textStyle": 2
+        },
+        "mergedCells": 2,
+        "variants": {
+          "title": 1,
+          "subtitle": 1,
+          "caption": 2
+        },
+        "hindi": true
+      },
+      "imported": {
+        "nodes": {
+          "heading": 5,
+          "paragraph": 79,
+          "bulletList": 2,
+          "orderedList": 2,
+          "taskList": 1,
+          "listItem": 10,
+          "blockquote": 1,
+          "table": 2,
+          "tableHeader": 8,
+          "tableCell": 38,
+          "image": 3,
+          "chart": 0,
+          "pageBreak": 0,
+          "horizontalRule": 0
+        },
+        "marks": {
+          "bold": 2,
+          "italic": 2,
+          "underline": 3,
+          "strike": 1,
+          "subscript": 2,
+          "superscript": 2,
+          "link": 2,
+          "highlight": 2,
+          "textStyle": 0
+        },
+        "mergedCells": 2,
+        "variants": {
+          "title": 1,
+          "subtitle": 1,
+          "caption": 5
+        },
+        "hindi": true
+      },
+      "mammothMessages": []
+    },
+    "foreignImport": {
+      "imported": {
+        "nodes": {
+          "heading": 2,
+          "paragraph": 14,
+          "bulletList": 0,
+          "orderedList": 0,
+          "taskList": 0,
+          "listItem": 0,
+          "blockquote": 0,
+          "table": 1,
+          "tableHeader": 0,
+          "tableCell": 5,
+          "image": 0,
+          "chart": 0,
+          "pageBreak": 0,
+          "horizontalRule": 0
+        },
+        "marks": {
+          "bold": 3,
+          "italic": 1,
+          "underline": 1,
+          "strike": 1,
+          "subscript": 0,
+          "superscript": 0,
+          "link": 1,
+          "highlight": 0,
+          "textStyle": 0
+        },
+        "mergedCells": 1,
+        "variants": {},
+        "hindi": false
+      },
+      "mammothMessages": [
+        "warning: Unrecognised paragraph style: 'Body Text.MsoNormal' (Style ID: BodyTextMsoNormal)",
+        "warning: Unrecognised paragraph style: 'Body Text' (Style ID: BodyText)",
+        "error: could not read external image 'file:///C:/Users/priya/AppData/Local/Temp/msohtmlclip1/01/clip_image002.png', external file access is disabled"
+      ],
+      "htmlStart": "<h1>Vendor onboarding policy</h1><p>This policy applies to every vendor that <strong>processes customer data</strong> or receives more than ₹10 lakh a year. See the <a href=\"https://example.com/procurement\">procurement handbook</a>.</p><h2>1. Tiers</h2><p>·        Tier 1: full security review</p><p>o   Re-assessed every year</p><p>·        Tier 2: questionnaire</p><p>1.      Submit the vendor form"
+    }
+  }
+}

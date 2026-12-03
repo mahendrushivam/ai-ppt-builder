@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef0fb","primaryBorderColor":"#4250d5","primaryTextColor":"#141414","lineColor":"#8c8c8c","fontFamily":"Noto Sans CJK SC, Liberation Sans, sans-serif","fontSize":"15px"}}}%%
+flowchart LR
+  M0["P2-M0<br/>Verify & decide<br/>1.5–2 ed"] --> M1["P2-M1<br/>Provider layer<br/>(Sarvam only)<br/>2–3 ed"]
+  M1 --> M2["P2-M2<br/>Groq + Gemini<br/>3–4 ed"]
+  M1 --> M3["P2-M3<br/>Quality analyser<br/>3–4 ed"]
+  M2 --> M4["P2-M4<br/>Evaluation pipeline<br/>4–6 ed"]
+  M3 --> M4
+  M1 --> M5["P2-M5<br/>Model selection UX<br/>3–4 ed"]
+  M4 -. "recommendations" .-> M5
+  M3 --> M6["P2-M6<br/>Quality tab<br/>2–3 ed"]
+  M5 --> M7["P2-M7<br/>Hardening & hand-off<br/>1.5–2 ed"]
+  M6 --> M7
+  M4 --> M7

@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Phase 3 documents architecture</title>
+<link rel="stylesheet" href="../src/mock.css"></head><body><div class="frame tall"><style>
+/* ---------- Phase 3: document pages (A4 at 96 dpi = 794 × 1123 px; scaled with CSS zoom) ---------- */
+.dp { width: 794px; height: 1123px; background: #fff; position: relative; overflow: hidden; flex: none;
+      box-shadow: 0 1px 3px rgb(0 0 0 / .10), 0 10px 30px -12px rgb(0 0 0 / .22); padding: 96px 92px 90px;
+      font-family: var(--serif); color: #1f2937; font-size: 14.5px; line-height: 1.62; }
+.dp.end { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 104px; }
+.dp .hdr, .dp .ftr { position: absolute; left: 92px; right: 92px; display: flex; justify-content: space-between; font: 11px var(--font); color: #9ca3af; letter-spacing: .02em; }
+.dp .hdr { top: 44px; } .dp .ftr { bottom: 44px; }
+.dp .dtitle { font: 700 36px/1.15 var(--font); letter-spacing: -0.02em; color: #111827; }
+.dp .dsub { font: 15px var(--font); color: #6b7280; margin: 8px 0 26px; }
+.dp .accent { width: 56px; height: 5px; border-radius: 3px; background: #4250d5; margin-bottom: 18px; }
+.dp h2 { font: 700 21px/1.3 var(--font); color: #111827; margin: 24px 0 8px; letter-spacing: -0.01em; }
+.dp h3 { font: 600 16px/1.35 var(--font); color: #111827; margin: 16px 0 6px; }
+.dp p { margin: 0 0 11px; }
+.dp ul, .dp ol { padding-left: 24px; margin: 0 0 11px; } .dp li { margin: 2px 0; }
+.dp blockquote { border-left: 3px solid #4250d5; padding: 2px 0 2px 14px; color: #374151; font-style: italic; margin: 0 0 11px; }
+.dp table.dt { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font); margin: 6px 0 6px; }
+.dp table.dt th { background: #eef0fb; color: #312e81; text-align: left; padding: 7px 10px; font-weight: 600; border: 1px solid #dfe2f5; }
+.dp table.dt td { padding: 7px 10px; border: 1px solid #e5e7eb; }
+.dp table.dt td.num, .dp table.dt th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.dp .cap { font: 12px var(--font); color: #6b7280; margin: 4px 0 14px; }
+.dp .cap.c { text-align: center; }
+.dp .fig { border-radius: 4px; position: relative; }
+.dp .pb { border-top: 1px dashed #c7cbe6; margin: 14px 0; position: relative; }
+.dp .pb span { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); background: #fff; padding: 0 8px; font: 10.5px var(--font); color: #8b93e8; }
+.dp .sel { background: rgb(66 80 213 / .20); border-radius: 2px; }
+.dp .hl { background: #fff3a3; }
+.dp .lnk { color: #4250d5; text-decoration: underline; text-underline-offset: 2px; }
+.dp .cursor { display: inline-block; width: 1.5px; height: 1.1em; background: #111827; vertical-align: text-bottom; }
+.dp .ph { color: #b0b4c3; }
+.photo { border-radius: 4px; background: linear-gradient(160deg, #c7d2fe 0%, #a5b4fc 35%, #818cf8 60%, #3730a3 100%); position: relative; overflow: hidden; }
+.photo::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -30%; height: 70%; background: #312e81; border-radius: 50% 50% 0 0; opacity: .55; }
+.photo::after { content: ""; position: absolute; right: 18%; top: 16%; width: 60px; height: 60px; border-radius: 50%; background: #fde68a; opacity: .9; }
+.photo.warm { background: linear-gradient(160deg, #fed7aa 0%, #fdba74 40%, #f97316 75%, #9a3412 100%); }
+.photo.warm::before { background: #7c2d12; }
+.photo.teal { background: linear-gradient(160deg, #ccfbf1 0%, #5eead4 40%, #0d9488 75%, #134e4a 100%); }
+.photo.teal::before { background: #134e4a; }
+
+/* Selection chrome drawn over page content (editor layers) */
+.selbox { outline: 2px solid var(--primary); outline-offset: 3px; position: relative; }
+.hnd { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid var(--primary); border-radius: 2px; z-index: 3; }
+.ftb { position: absolute; z-index: 8; display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 4px; box-shadow: 0 10px 28px -8px rgb(0 0 0 / .25), 0 2px 6px rgb(0 0 0 / .06); font-family: var(--font); font-size: 12.5px; color: var(--foreground); white-space: nowrap; }
+.ftb .b { height: 28px; min-width: 28px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 6px; font-size: 12.5px; }
+.ftb .b.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.ftb .sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; }
+
+/* Editor chrome */
+.ed-shell { display: flex; height: 900px; }
+.ed-shell > .content { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.tb { height: 46px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1px; padding: 0 12px; flex: none; }
+.tb .b { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #27272a; flex: none; }
+.tb .b.on { background: var(--primary-soft); color: var(--primary); }
+.tb .b.w { width: auto; padding: 0 8px; gap: 5px; font-size: 13px; font-weight: 500; }
+.tb .sep { width: 1px; height: 22px; background: var(--border); margin: 0 6px; flex: none; }
+.tb .dd { height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; flex: none; justify-content: space-between; }
+.tb .dd.open { border-color: var(--primary); outline: 2px solid var(--primary-line); }
+.tb .sw { position: relative; } .tb .sw::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 3px; border-radius: 2px; background: var(--swc, #4250d5); }
+.ed-body { flex: 1; min-height: 0; display: flex; position: relative; }
+.outline { width: 232px; flex: none; background: #fff; border-right: 1px solid var(--border); padding: 14px 12px; overflow: hidden; display: flex; flex-direction: column; }
+.outline .hd { font-size: 12px; font-weight: 600; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; align-items: center; padding: 0 6px 8px; }
+.outline .oi { font-size: 13px; padding: 6px 8px; border-radius: 7px; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outline .oi.l2 { padding-left: 22px; color: var(--muted-foreground); font-size: 12.5px; }
+.outline .oi.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.canvas { flex: 1; min-width: 0; background: #ebebf0; position: relative; overflow: hidden; }
+.pagegap { position: absolute; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--subtle-foreground); }
+.rpanel { width: 352px; flex: none; background: #fff; border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+.rpanel .ph { height: 50px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+.rpanel .pb { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.rpanel .sec { font-size: 12px; font-weight: 600; color: var(--muted-foreground); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.status { height: 30px; flex: none; background: #fff; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 12px; color: var(--muted-foreground); }
+.doc-rail { width: 60px; flex: none; height: 100%; background: #f9f9fa; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px; }
+.doc-rail .ri { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+.doc-rail .ri.on { background: #ebebef; }
+.doc-rail .ri.new span { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Menus used by the editor */
+.mn { position: absolute; z-index: 30; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 16px 40px -10px rgb(0 0 0 / .28), 0 2px 6px rgb(0 0 0 / .06); }
+.mn .mi { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; font-size: 13px; }
+.mn .mi.hl { background: var(--muted); } .mn .mi.on { background: var(--primary-soft); color: var(--primary); }
+.mn .kb { margin-left: auto; font-size: 11px; color: var(--subtle-foreground); font-family: var(--font); }
+.mn .grp { font-size: 11px; font-weight: 600; color: var(--subtle-foreground); text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px 4px; }
+
+/* Listing */
+.dgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.dc { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; position: relative; }
+.dc .th { height: 196px; background: #f1f1f4; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; display: flex; justify-content: center; padding-top: 16px; }
+.dc .th .dp { zoom: .27; box-shadow: 0 4px 18px rgb(0 0 0 / .18); }
+.dc .body { padding: 11px 14px 12px; }
+.dc.hover { box-shadow: 0 14px 30px -10px rgb(0 0 0 / .25); border-color: #d4d4dc; }
+.dc .ov { position: absolute; left: 0; right: 0; top: 0; height: 196px; background: linear-gradient(180deg, rgb(10 10 20 / 0) 35%, rgb(10 10 20 / .55) 100%); display: flex; align-items: flex-end; gap: 6px; padding: 10px; }
+.dc .kind { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 99px; background: var(--muted); font-size: 11.5px; color: var(--muted-foreground); }
+
+/* Template / option tiles */
+.tiles { display: grid; gap: 10px; }
+.tile { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 12px; }
+.tile.on { border-color: var(--primary); outline: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.mini { background: #fff; border: 1px solid #d9dbe6; border-radius: 3px; position: relative; display: flex; flex-direction: column; gap: 4px; padding: 7px 6px; }
+.mini i { display: block; height: 3px; border-radius: 2px; background: #cfd2de; }
+.mini i.h { height: 5px; background: #8b93e8; width: 60%; }
+.tile.on .mini { border-color: #aab1f0; }
+
+/* Dialogs */
+.scrim3 { position: absolute; inset: 0; background: rgb(10 10 20 / .42); z-index: 40; }
+.dlg { position: absolute; z-index: 45; background: #fff; border-radius: 16px; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .45); display: flex; flex-direction: column; overflow: hidden; }
+.dlg .dh { height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); flex: none; }
+.dlg .df { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid var(--border); flex: none; }
+.ptab { display: inline-flex; gap: 4px; border-bottom: 1px solid var(--border); padding: 0 20px; }
+.ptab span { padding: 11px 12px; font-size: 13.5px; font-weight: 500; color: var(--muted-foreground); border-bottom: 2px solid transparent; display: inline-flex; gap: 6px; align-items: center; }
+.ptab span.on { color: var(--primary); border-color: var(--primary); font-weight: 600; }
+.imgres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.imgres .r { aspect-ratio: 4 / 3; border-radius: 8px; position: relative; overflow: hidden; }
+.imgres .r.on { outline: 3px solid var(--primary); outline-offset: 2px; }
+.imgres .r .ck { position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+/* States board cells */
+.cellcard { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; position: relative; min-height: 250px; }
+.savepill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; height: 28px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--border); background: #fff; }
+.progress3 { height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; } .progress3 i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+.kbdrow { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; padding: 5px 0; border-bottom: 1px solid #f1f1f3; }
+.kbdrow:last-child { border-bottom: 0; }
+.backlog { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--annot); border: 1px dashed var(--annot); background: #fff; }
+</style><style>
+.dg { position: relative; width: 1440px; height: 860px; background: #fff; }
+.dg h1 { position: absolute; left: 40px; top: 30px; } .dg .lead { position: absolute; left: 40px; top: 68px; color: var(--muted-foreground); font-size: 14px; max-width: 1100px; }
+.lane { position: absolute; border: 1px dashed #d4d4dc; border-radius: 14px; background: #fafafb; }
+.lane > .lt { position: absolute; left: 14px; top: 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle-foreground); }
+.nb { position: absolute; background: #fff; border: 1px solid #c9cbd6; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4; color: var(--muted-foreground); box-shadow: 0 1px 2px rgb(0 0 0/.04); }
+.nb b { display: block; color: var(--foreground); font-size: 13.5px; margin-bottom: 2px; }
+.nb.new { border: 1.5px solid var(--primary); background: #f7f8ff; } .nb.chg { border: 1.5px dashed var(--primary); }
+.nb .k { display: inline-block; font-size: 10px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; }
+.nb.ext { border-radius: 999px; text-align: center; padding: 12px 14px; }
+svg.wires { position: absolute; inset: 0; pointer-events: none; }
+.wl { position: absolute; font-size: 11px; color: var(--muted-foreground); background: #fff; padding: 0 4px; white-space: nowrap; }
+.legend { position: absolute; display: flex; gap: 16px; font-size: 12px; color: var(--muted-foreground); align-items: center; }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+</style><div class="dg"><h1>Phase 3 · Documents architecture</h1>
+<p class="lead">Documents are a second kind of content next to decks. They reuse the app's shell, auth, sync engine, themes, chart and image components. New: the editor engine, the asset store and a server-side PDF renderer. Solid blue = new, dashed blue = changed, grey = unchanged.</p>
+<div class="lane" style="left:30px;top:120px;width:350px;height:680px"><span class="lt">Browser</span></div>
+<div class="lane" style="left:410px;top:120px;width:660px;height:680px"><span class="lt">Next.js server · route handlers</span></div>
+<div class="lane" style="left:1100px;top:120px;width:310px;height:680px"><span class="lt">Storage & rendering</span></div>
+<div class="nb new" style="left:50px;top:170px;width:310px;height:90px"><b>Documents list  /documents<span class="k">P3-M2</span></b>Metadata only, paged from the server. Thumbnails drawn by the static renderer.</div>
+<div class="nb new" style="left:50px;top:280px;width:310px;height:110px"><b>Editor  /documents/:id<span class="k">P3-M3</span></b>TipTap (ProseMirror). The extension list <i>is</i> the schema: nothing else can be typed or pasted. Undo per session.</div>
+<div class="nb new" style="left:50px;top:410px;width:310px;height:100px"><b>Node views: Image · Chart<span class="k">P3-M4 · M5</span></b>Reuse design-system/charts (12 types) and the slide chart & image editors, made deck-agnostic.</div>
+<div class="nb chg" style="left:50px;top:530px;width:310px;height:96px"><b>Sync engine<span class="k">P3-M1</span></b>Extracted from deck-sync: debounced whole-document saves, optimistic version, conflict choice.</div>
+<div class="nb chg" style="left:50px;top:646px;width:310px;height:96px"><b>Shell: sidebar, New menu, recents<span class="k">P3-M2</span></b>Documents nav item, recents with a type icon, New → presentation | document.</div>
+<div class="nb new" style="left:430px;top:170px;width:300px;height:115px"><b>/api/documents …<span class="k">P3-M1</span></b>GET list (paged metadata) · POST create · GET / PUT (baseVersion) / PATCH / DELETE :id · POST :id/duplicate</div>
+<div class="nb new" style="left:430px;top:305px;width:300px;height:105px"><b>Document schema (zod)<span class="k">P3-M1</span></b>Node & mark allowlist, size limits, link protocols. Chart attrs reuse chartFields + chartShapeIssues from the deck schema.</div>
+<div class="nb new" style="left:430px;top:430px;width:300px;height:110px"><b>/api/assets …<span class="k">P3-M4</span></b>Upload (type sniffed, ≤ 5 MB) · import an Openverse photo (SSRF-guarded) · GET with owner check</div>
+<div class="nb " style="left:430px;top:560px;width:300px;height:96px"><b>Auth guard, same-origin check</b>Unchanged: every route needs a session; other users' rows look missing.</div>
+<div class="nb new" style="left:760px;top:170px;width:290px;height:100px"><b>/api/documents/:id/pdf<span class="k">P3-M6</span></b>Streams the file. Rate-limited per user. The dialog falls back to browser print.</div>
+<div class="nb new" style="left:760px;top:290px;width:290px;height:120px"><b>services/pdf<span class="k">P3-M6</span></b>Headless Chromium page.pdf(): size, margins, header/footer, page numbers, bookmarks. 2 at a time, 30 s limit.</div>
+<div class="nb new" style="left:760px;top:440px;width:290px;height:90px"><b>Print route  /documents/:id/print<span class="k">P3-M6</span></b>Static HTML from the same renderer and CSS as the editor. No client JS.</div>
+<div class="nb chg" style="left:760px;top:560px;width:290px;height:90px"><b>Retention script<span class="k">P3-M4</span></b>+ deletes assets no document has used for 24 h.</div>
+<div class="nb chg" style="left:1120px;top:160px;width:270px;height:140px"><b>PostgreSQL<span class="k">P3-M1</span></b><b style='display:inline;font-size:12.5px;color:var(--primary)'>documents</b> · <b style='display:inline;font-size:12.5px;color:var(--primary)'>assets</b> · <b style='display:inline;font-size:12.5px;color:var(--primary)'>document_assets</b> (new)<br>decks, users, ai_* (unchanged)</div>
+<div class="nb new" style="left:1120px;top:320px;width:270px;height:90px"><b>Chromium<span class="k">P3-M0</span></b>playwright-core. Vercel: @sparticuz/chromium ⚠, or the long-running worker used by evals.</div>
+<div class="nb ext" style="left:1120px;top:428px;width:270px;height:72px"><b>Openverse API</b>Photo search (unchanged)</div>
+<div class="nb ext" style="left:1120px;top:600px;width:270px;height:100px"><b>Object storage (later)</b>S3 / R2 / Vercel Blob behind the same AssetStore interface when Postgres bytea outgrows it.</div>
+<svg class="wires" viewBox="0 0 1440 860"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8c8c96"/></marker></defs><polyline points="360,205 428,205" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="360,574 395,574 395,240 428,240" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="360,470 428,470" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="360,330 385,330 385,156 905,156 905,168" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="730,280 1118,280" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="730,520 745,520 745,280 1118,280" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="730,436 1118,436" fill="none" stroke="#8c8c96" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/><polyline points="905,270 905,288" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="1050,350 1118,350" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="1118,396 1082,396 1082,485 1052,485" fill="none" stroke="#8c8c96" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/></svg>
+<span class="wl" style="left:364px;top:184px">JSON</span>
+<span class="wl" style="left:520px;top:145px">Export PDF</span>
+<span class="wl" style="left:890px;top:264px">reads + writes</span>
+<span class="wl" style="left:940px;top:424px">import a photo</span>
+<span class="wl" style="left:985px;top:500px">loads print HTML</span>
+<div class="legend" style="left:40px;top:820px"><span><i style="border:1.5px solid var(--primary);background:#f7f8ff"></i>New</span><span><i style="border:1.5px dashed var(--primary)"></i>Changed</span><span><i style="border:1px solid #c9cbd6"></i>Unchanged / external</span>
+<span>· Blue tags = milestone · ⚠ = verify in the P3-M0 spike</span></div>
+</div></div></body></html>

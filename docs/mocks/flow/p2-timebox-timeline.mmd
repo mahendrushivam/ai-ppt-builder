@@ -1,0 +1,17 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef0fb","primaryBorderColor":"#4250d5","primaryTextColor":"#141414","lineColor":"#8c8c8c","fontFamily":"Noto Sans CJK SC, Liberation Sans, sans-serif","fontSize":"15px"}}}%%
+gantt
+  title Phase 2 time box (minutes from start)
+  dateFormat mm
+  axisFormat %H:%M
+  section Providers
+  M0 Set up & baseline            :m0, 00, 15m
+  M1 Provider layer & config      :m1, after m0, 55m
+  M2 Model selection (API)        :m2, after m1, 35m
+  M3 Model chooser (UI)           :m3, after m2, 40m
+  section Evaluation
+  M4 Eval pipeline core           :m4, after m3, 50m
+  M5 The 10 cases                 :m5, after m4, 40m
+  M6 Evaluation dashboard         :m6, after m5, 30m
+  section Close
+  M7 Hardening & hand-off         :m7, after m6, 20m
+  Buffer                          :b, after m7, 15m

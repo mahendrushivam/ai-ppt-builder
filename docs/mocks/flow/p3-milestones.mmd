@@ -1,0 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef0fb","primaryBorderColor":"#4250d5","primaryTextColor":"#141414","lineColor":"#8c8c8c","fontFamily":"Noto Sans CJK SC, Liberation Sans, sans-serif","fontSize":"15px"}}}%%
+flowchart LR
+  M0["P3-M0<br/>Spikes & decisions<br/>editor · SSR charts · Chromium host<br/>4 ed"] --> M1["P3-M1<br/>Document model,<br/>storage & API<br/>4 ed"]
+  M0 --> M6a["P3-M6a<br/>Print renderer +<br/>PDF service (fixtures)<br/>4 ed"]
+  M1 --> M2["P3-M2<br/>Documents list<br/>& shell<br/>3 ed"]
+  M1 --> M3["P3-M3<br/>Editor core:<br/>write & style<br/>5 ed"]
+  M3 --> M4["P3-M4<br/>Tables, images<br/>& asset store<br/>4 ed"]
+  M3 --> M5["P3-M5<br/>Charts<br/>3 ed"]
+  M6a --> M6b["P3-M6b<br/>Export PDF dialog<br/>& limits<br/>2 ed"]
+  M4 --> M6b
+  M5 --> M6b
+  M2 --> M7["P3-M7<br/>Hardening & hand-off<br/>4 ed"]
+  M6b --> M7
+  classDef mvp fill:#eef0fb,stroke:#4250d5,stroke-width:2px;
+  class M1,M3,M4,M6a,M6b mvp

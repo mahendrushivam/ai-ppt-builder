@@ -1,0 +1,26 @@
+# Local PostgreSQL for development: `npm run db:up`.
+# Pinned to major version 16, the version the schema is tested against.
+# Published on host port 5435 (not 5432) so it can run next to a PostgreSQL installed on your
+# machine (Homebrew, Postgres.app), which usually owns 5432. Set DB_PORT to use another port.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ai-ppt-builder-db
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_DB: ai_ppt_builder
+      # Local development only: no password. The port below is published on 127.0.0.1, so only
+      # this machine can connect. Never use this setup for a shared or deployed database.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:${DB_PORT:-5435}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d ai_ppt_builder"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:

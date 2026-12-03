@@ -1,0 +1,87 @@
+/*
+ * Documents (Phase 3): one stylesheet for the editor, the list's thumbnails and the print route (11 §5). Scoped to
+ * .doc. Physical units (pt, mm) so the editor at 96 dpi and Chromium's PDF lay out the same boxes. Fonts are static,
+ * self-hosted instances (M0 F3), set up in app/(app)/documents/layout.tsx.
+ */
+.doc-fonts {
+  --doc-font-sans: var(--font-geist-sans-non-variable), "Noto Sans Devanagari", system-ui, sans-serif;
+  --doc-font-serif: "Noto Serif", "Noto Sans Devanagari", Georgia, serif;
+  --doc-font-mono: var(--font-geist-mono-non-variable), ui-monospace, monospace;
+}
+.doc {
+  --doc-accent: #4250d5;
+  --chart-text: #1f2937;
+  --chart-muted: #6b7280;
+  --chart-grid: #e5e7eb;
+  --chart-on-color: #ffffff;
+  --chart-font-size: 8pt;
+  font-family: var(--doc-font-serif);
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #1f2937;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+.doc p { margin: 0 0 6pt; orphans: 2; widows: 2; min-height: 1.5em; }
+.doc p[data-variant="title"] { font: 700 26pt/1.15 var(--doc-font-sans); letter-spacing: -0.02em; color: #111827; margin: 0 0 4pt; }
+.doc p[data-variant="subtitle"] { font: 11pt/1.4 var(--doc-font-sans); color: #6b7280; margin: 0 0 16pt; }
+.doc p[data-variant="caption"] { font: 8.5pt/1.4 var(--doc-font-sans); color: #6b7280; margin: 3pt 0 10pt; }
+.doc h1, .doc h2, .doc h3 { font-family: var(--doc-font-sans); color: #111827; break-after: avoid; line-height: 1.3; }
+.doc h1 { font-size: 16pt; font-weight: 700; margin: 16pt 0 6pt; }
+.doc h2 { font-size: 13pt; font-weight: 700; margin: 12pt 0 4pt; }
+.doc h3 { font-size: 11.5pt; font-weight: 600; margin: 10pt 0 4pt; }
+.doc > :first-child { margin-top: 0; }
+.doc ul, .doc ol { padding-left: 18pt; margin: 0 0 6pt; }
+/* The app's Tailwind reset removes list markers; documents need them (M0 F4). */
+.doc ul { list-style: disc; } .doc ul ul { list-style: circle; } .doc ul ul ul { list-style: square; }
+.doc ol { list-style: decimal; } .doc ol ol { list-style: lower-alpha; } .doc ol ol ol { list-style: lower-roman; }
+.doc li > p { margin: 0 0 2pt; }
+.doc ul[data-type="taskList"] { list-style: none; padding-left: 2pt; }
+.doc ul[data-type="taskList"] li { display: flex; gap: 6pt; align-items: baseline; }
+.doc ul[data-type="taskList"] li > label { flex: none; }
+.doc ul[data-type="taskList"] li > div { flex: 1; min-width: 0; }
+.doc blockquote { border-left: 2.5pt solid var(--doc-accent); margin: 0 0 6pt; padding: 1pt 0 1pt 10pt; font-style: italic; color: #374151; }
+.doc hr { border: 0; border-top: 0.75pt solid #d1d5db; margin: 10pt 0; }
+.doc a, .doc .doc-link { color: var(--doc-accent); text-decoration: underline; }
+.doc mark { padding: 0 1pt; border-radius: 1pt; color: inherit; }
+.doc code { font-family: var(--doc-font-mono); }
+.doc table { width: 100%; border-collapse: collapse; font: 9.5pt/1.4 var(--doc-font-sans); margin: 4pt 0 6pt; table-layout: fixed; }
+.doc th, .doc td { border: 0.75pt solid #d9dce6; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+.doc th { background: #eef0fb; color: #312e81; font-weight: 600; }
+.doc th p, .doc td p { margin: 0; min-height: 0; }
+.doc tr { break-inside: avoid; }
+.doc figure { margin: 8pt 0 6pt; break-inside: avoid; }
+.doc figure[data-align="center"] { margin-left: auto; margin-right: auto; }
+.doc figure[data-align="right"] { margin-left: auto; }
+.doc figure img { display: block; width: 100%; height: auto; border-radius: 2pt; }
+.doc figcaption { font: 8.5pt/1.4 var(--doc-font-sans); color: #6b7280; text-align: center; margin-top: 3pt; }
+.doc figcaption:empty { display: none; }
+.doc .doc-chart-box { aspect-ratio: 2 / 1; width: 100%; }
+.doc .doc-page-break { break-before: page; height: 0; }
+
+/* Editor only */
+.doc-editor .ProseMirror { outline: none; }
+.doc-editor .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: #9ca3af; float: left; height: 0; pointer-events: none; }
+/* Page gaps (review 4): a manual break is shown by the gap after it, so the break itself takes no space. */
+.doc-editor .doc-page-break { height: 0; margin: 0; border: 0; }
+.doc-editor .doc-page-break.ProseMirror-selectednode { outline: 2px solid var(--doc-accent); outline-offset: 2px; height: 2px; }
+.doc-editor .doc-page-gap { position: relative; user-select: none; pointer-events: none; }
+/* A block that starts a page has no top margin, in the editor and the PDF alike (D43). */
+.doc-editor .doc-page-gap + * { margin-top: 0 !important; }
+.doc-page-gap-row { position: absolute; display: flex; justify-content: space-between; font: 8pt var(--doc-font-sans); color: #6b7280; }
+.doc-page-gap-band { position: absolute; left: -24px; right: -24px; background: #ebebf0; box-shadow: inset 0 7px 7px -7px rgb(0 0 0 / .28), inset 0 -7px 7px -7px rgb(0 0 0 / .28); }
+.doc-page-gap-band span { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); font: 10px var(--doc-font-sans); color: #6b7280; }
+.doc-editor .ProseMirror-selectednode > figure, .doc-editor figure.ProseMirror-selectednode { outline: 2px solid var(--doc-accent); outline-offset: 3px; }
+.doc-editor .tableWrapper { overflow-x: auto; }
+.doc-editor .column-resize-handle { position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; background: var(--doc-accent); pointer-events: none; }
+.doc-editor .resize-cursor { cursor: col-resize; }
+.doc-editor .selectedCell::after { content: ""; position: absolute; inset: 0; background: rgb(66 80 213 / .14); pointer-events: none; }
+.doc-editor th, .doc-editor td { position: relative; }
+
+/* Print (D43): the print page marks the block that starts each page, exactly where the editor shows a gap. */
+.doc-print .doc-page-start { break-before: page; margin-top: 0 !important; }
+.doc-print .doc-page-break { break-before: auto; height: 0; margin: 0; }
+
+@media print {
+  .doc-print-chrome { display: none !important; }
+}

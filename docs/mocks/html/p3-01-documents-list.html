@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>P3-01 Documents list</title>
+<link rel="stylesheet" href="../src/mock.css"></head><body><div class="frame "><style>
+/* ---------- Phase 3: document pages (A4 at 96 dpi = 794 × 1123 px; scaled with CSS zoom) ---------- */
+.dp { width: 794px; height: 1123px; background: #fff; position: relative; overflow: hidden; flex: none;
+      box-shadow: 0 1px 3px rgb(0 0 0 / .10), 0 10px 30px -12px rgb(0 0 0 / .22); padding: 96px 92px 90px;
+      font-family: var(--serif); color: #1f2937; font-size: 14.5px; line-height: 1.62; }
+.dp.end { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 104px; }
+.dp .hdr, .dp .ftr { position: absolute; left: 92px; right: 92px; display: flex; justify-content: space-between; font: 11px var(--font); color: #9ca3af; letter-spacing: .02em; }
+.dp .hdr { top: 44px; } .dp .ftr { bottom: 44px; }
+.dp .dtitle { font: 700 36px/1.15 var(--font); letter-spacing: -0.02em; color: #111827; }
+.dp .dsub { font: 15px var(--font); color: #6b7280; margin: 8px 0 26px; }
+.dp .accent { width: 56px; height: 5px; border-radius: 3px; background: #4250d5; margin-bottom: 18px; }
+.dp h2 { font: 700 21px/1.3 var(--font); color: #111827; margin: 24px 0 8px; letter-spacing: -0.01em; }
+.dp h3 { font: 600 16px/1.35 var(--font); color: #111827; margin: 16px 0 6px; }
+.dp p { margin: 0 0 11px; }
+.dp ul, .dp ol { padding-left: 24px; margin: 0 0 11px; } .dp li { margin: 2px 0; }
+.dp blockquote { border-left: 3px solid #4250d5; padding: 2px 0 2px 14px; color: #374151; font-style: italic; margin: 0 0 11px; }
+.dp table.dt { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font); margin: 6px 0 6px; }
+.dp table.dt th { background: #eef0fb; color: #312e81; text-align: left; padding: 7px 10px; font-weight: 600; border: 1px solid #dfe2f5; }
+.dp table.dt td { padding: 7px 10px; border: 1px solid #e5e7eb; }
+.dp table.dt td.num, .dp table.dt th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.dp .cap { font: 12px var(--font); color: #6b7280; margin: 4px 0 14px; }
+.dp .cap.c { text-align: center; }
+.dp .fig { border-radius: 4px; position: relative; }
+.dp .pb { border-top: 1px dashed #c7cbe6; margin: 14px 0; position: relative; }
+.dp .pb span { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); background: #fff; padding: 0 8px; font: 10.5px var(--font); color: #8b93e8; }
+.dp .sel { background: rgb(66 80 213 / .20); border-radius: 2px; }
+.dp .hl { background: #fff3a3; }
+.dp .lnk { color: #4250d5; text-decoration: underline; text-underline-offset: 2px; }
+.dp .cursor { display: inline-block; width: 1.5px; height: 1.1em; background: #111827; vertical-align: text-bottom; }
+.dp .ph { color: #b0b4c3; }
+.photo { border-radius: 4px; background: linear-gradient(160deg, #c7d2fe 0%, #a5b4fc 35%, #818cf8 60%, #3730a3 100%); position: relative; overflow: hidden; }
+.photo::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -30%; height: 70%; background: #312e81; border-radius: 50% 50% 0 0; opacity: .55; }
+.photo::after { content: ""; position: absolute; right: 18%; top: 16%; width: 60px; height: 60px; border-radius: 50%; background: #fde68a; opacity: .9; }
+.photo.warm { background: linear-gradient(160deg, #fed7aa 0%, #fdba74 40%, #f97316 75%, #9a3412 100%); }
+.photo.warm::before { background: #7c2d12; }
+.photo.teal { background: linear-gradient(160deg, #ccfbf1 0%, #5eead4 40%, #0d9488 75%, #134e4a 100%); }
+.photo.teal::before { background: #134e4a; }
+
+/* Selection chrome drawn over page content (editor layers) */
+.selbox { outline: 2px solid var(--primary); outline-offset: 3px; position: relative; }
+.hnd { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid var(--primary); border-radius: 2px; z-index: 3; }
+.ftb { position: absolute; z-index: 8; display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 4px; box-shadow: 0 10px 28px -8px rgb(0 0 0 / .25), 0 2px 6px rgb(0 0 0 / .06); font-family: var(--font); font-size: 12.5px; color: var(--foreground); white-space: nowrap; }
+.ftb .b { height: 28px; min-width: 28px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 6px; font-size: 12.5px; }
+.ftb .b.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.ftb .sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; }
+
+/* Editor chrome */
+.ed-shell { display: flex; height: 900px; }
+.ed-shell > .content { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.tb { height: 46px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1px; padding: 0 12px; flex: none; }
+.tb .b { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #27272a; flex: none; }
+.tb .b.on { background: var(--primary-soft); color: var(--primary); }
+.tb .b.w { width: auto; padding: 0 8px; gap: 5px; font-size: 13px; font-weight: 500; }
+.tb .sep { width: 1px; height: 22px; background: var(--border); margin: 0 6px; flex: none; }
+.tb .dd { height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; flex: none; justify-content: space-between; }
+.tb .dd.open { border-color: var(--primary); outline: 2px solid var(--primary-line); }
+.tb .sw { position: relative; } .tb .sw::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 3px; border-radius: 2px; background: var(--swc, #4250d5); }
+.ed-body { flex: 1; min-height: 0; display: flex; position: relative; }
+.outline { width: 232px; flex: none; background: #fff; border-right: 1px solid var(--border); padding: 14px 12px; overflow: hidden; display: flex; flex-direction: column; }
+.outline .hd { font-size: 12px; font-weight: 600; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; align-items: center; padding: 0 6px 8px; }
+.outline .oi { font-size: 13px; padding: 6px 8px; border-radius: 7px; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outline .oi.l2 { padding-left: 22px; color: var(--muted-foreground); font-size: 12.5px; }
+.outline .oi.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.canvas { flex: 1; min-width: 0; background: #ebebf0; position: relative; overflow: hidden; }
+.pagegap { position: absolute; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--subtle-foreground); }
+.rpanel { width: 352px; flex: none; background: #fff; border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+.rpanel .ph { height: 50px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+.rpanel .pb { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.rpanel .sec { font-size: 12px; font-weight: 600; color: var(--muted-foreground); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.status { height: 30px; flex: none; background: #fff; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 12px; color: var(--muted-foreground); }
+.doc-rail { width: 60px; flex: none; height: 100%; background: #f9f9fa; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px; }
+.doc-rail .ri { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+.doc-rail .ri.on { background: #ebebef; }
+.doc-rail .ri.new span { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Menus used by the editor */
+.mn { position: absolute; z-index: 30; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 16px 40px -10px rgb(0 0 0 / .28), 0 2px 6px rgb(0 0 0 / .06); }
+.mn .mi { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; font-size: 13px; }
+.mn .mi.hl { background: var(--muted); } .mn .mi.on { background: var(--primary-soft); color: var(--primary); }
+.mn .kb { margin-left: auto; font-size: 11px; color: var(--subtle-foreground); font-family: var(--font); }
+.mn .grp { font-size: 11px; font-weight: 600; color: var(--subtle-foreground); text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px 4px; }
+
+/* Listing */
+.dgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.dc { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; position: relative; }
+.dc .th { height: 196px; background: #f1f1f4; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; display: flex; justify-content: center; padding-top: 16px; }
+.dc .th .dp { zoom: .27; box-shadow: 0 4px 18px rgb(0 0 0 / .18); }
+.dc .body { padding: 11px 14px 12px; }
+.dc.hover { box-shadow: 0 14px 30px -10px rgb(0 0 0 / .25); border-color: #d4d4dc; }
+.dc .ov { position: absolute; left: 0; right: 0; top: 0; height: 196px; background: linear-gradient(180deg, rgb(10 10 20 / 0) 35%, rgb(10 10 20 / .55) 100%); display: flex; align-items: flex-end; gap: 6px; padding: 10px; }
+.dc .kind { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 99px; background: var(--muted); font-size: 11.5px; color: var(--muted-foreground); }
+
+/* Template / option tiles */
+.tiles { display: grid; gap: 10px; }
+.tile { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 12px; }
+.tile.on { border-color: var(--primary); outline: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.mini { background: #fff; border: 1px solid #d9dbe6; border-radius: 3px; position: relative; display: flex; flex-direction: column; gap: 4px; padding: 7px 6px; }
+.mini i { display: block; height: 3px; border-radius: 2px; background: #cfd2de; }
+.mini i.h { height: 5px; background: #8b93e8; width: 60%; }
+.tile.on .mini { border-color: #aab1f0; }
+
+/* Dialogs */
+.scrim3 { position: absolute; inset: 0; background: rgb(10 10 20 / .42); z-index: 40; }
+.dlg { position: absolute; z-index: 45; background: #fff; border-radius: 16px; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .45); display: flex; flex-direction: column; overflow: hidden; }
+.dlg .dh { height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); flex: none; }
+.dlg .df { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid var(--border); flex: none; }
+.ptab { display: inline-flex; gap: 4px; border-bottom: 1px solid var(--border); padding: 0 20px; }
+.ptab span { padding: 11px 12px; font-size: 13.5px; font-weight: 500; color: var(--muted-foreground); border-bottom: 2px solid transparent; display: inline-flex; gap: 6px; align-items: center; }
+.ptab span.on { color: var(--primary); border-color: var(--primary); font-weight: 600; }
+.imgres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.imgres .r { aspect-ratio: 4 / 3; border-radius: 8px; position: relative; overflow: hidden; }
+.imgres .r.on { outline: 3px solid var(--primary); outline-offset: 2px; }
+.imgres .r .ck { position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+/* States board cells */
+.cellcard { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; position: relative; min-height: 250px; }
+.savepill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; height: 28px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--border); background: #fff; }
+.progress3 { height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; } .progress3 i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+.kbdrow { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; padding: 5px 0; border-bottom: 1px solid #f1f1f3; }
+.kbdrow:last-child { border-bottom: 0; }
+.backlog { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--annot); border: 1px dashed var(--annot); background: #fff; }
+</style><div class="shell"><nav class="sb" aria-label="Sidebar">
+  <div class="sb-head"><div class="logo"><span class="mark"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 15.5A2 2 0 0 0 8.5 14l-6.1-1.6a.5.5 0 0 1 0-1L8.5 10A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0L14 8.5a2 2 0 0 0 1.5 1.4l6.1 1.6a.5.5 0 0 1 0 1L15.5 14a2 2 0 0 0-1.4 1.5l-1.6 6.1a.5.5 0 0 1-1 0z"/><path d="M20 3v4M22 5h-4"/></svg></span>AI Workspace</div><span class="btn ghost icon"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></span></div>
+  <div class="sb-new"><span class="pl"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span>New<span class="grow"></span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+  <div style="margin-top:6px"><div class="it"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home<span class="cnt"></span></div><div class="it"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>Presentations<span class="cnt">12</span></div><div class="it on"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>Documents<span class="cnt">8</span></div><div class="it"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search<span class="cnt"><span class="kbd">⌘K</span></span></div></div>
+  <div class="sb-label"><span>Recents</span></div>
+  <div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span><span class="tt">Q3 Business Review</span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span><span class="tt">Q3 Product Roadmap</span><span class="dot pulse" style="width:7px;height:7px"></span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span><span class="tt">Vendor onboarding policy</span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span><span class="tt">Board update · June</span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span><span class="tt">Meeting notes · 7 Oct</span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span><span class="tt">Pricing proposal (draft)</span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span><span class="tt">Vendor risk review</span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></span><span class="tt">Hiring plan H2</span></div><div class="r"><span class="subtle"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span><span class="tt">Onboarding for new hires</span></div></div>
+  <div class="sb-foot"><div class="sb-user"><span class="avatar">PS</span><div class="grow" style="min-width:0"><div class="sm b truncate">Priya Sharma</div><div class="xs muted truncate">name@company</div></div><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></span></div></div>
+  
+</nav><div class="content" style="overflow:hidden"><div style="padding:24px 36px 0;width:100%">
+  <div class="row between"><div><h1>Documents</h1><p class="sm muted" style="margin-top:2px">8 documents, saved to your account</p></div>
+    <div class="row"><span class="btn"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Import .docx<span class="backlog" style="margin-left:4px">BACKLOG</span></span><span class="btn primary"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>New document</span></div></div>
+  <div class="row" style="margin-top:14px;gap:10px">
+    <div class="input" style="height:34px;width:300px;font-size:13px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="ph">Search titles and text</span><span class="grow"></span><span class="kbd">/</span></div>
+    <span class="seg" style="height:34px"><span class="on">All 8</span><span>Owned by me 6</span><span>Shared<span class="backlog" style="margin-left:5px">LATER</span></span></span>
+    <span class="select" style="height:34px"><span class="k">Contains</span>Any<svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="grow"></span>
+    <span class="select" style="height:34px"><span class="k">Sort</span>Last edited<svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="seg" style="height:34px"><span class="on"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="15" width="6" height="5" rx="1"/><path d="M13 6h8M13 9h5M13 17h8M13 20h5"/></svg></span></span></div>
+  <div class="dgrid" style="margin-top:16px"><div class="dc"><div class="th"><div class="dp"><div class="ftr"><span>Confidential</span><span>Page 1 of 4</span></div>
+<div class="accent"></div><div class="dtitle">Q3 Business Review</div>
+<div class="dsub">Leadership review · prepared by Priya Sharma · 14 October 2026</div>
+<h2>1. Executive summary</h2>
+<p>Revenue grew 12% quarter on quarter to ₹53.3 crore, led by the West region after the pricing change in July. Gross margin held at 64%, and net revenue retention
+reached 118% as renewals in the South came in ahead of plan.</p>
+<p>Two risks need a decision this quarter: the <span class="hl">East channel partner is ramping slower than planned</span>, and the
+multi-region hosting launch depends on two platform hires that are still open. Section 4 proposes owners and dates.</p>
+<blockquote>“Q3 is the first quarter where every region grew. The task for Q4 is to keep that without adding headcount.”</blockquote>
+<h2>2. Revenue by region</h2>
+<p>Every region grew in Q3. West grew fastest after the pricing change; East grew least while its channel partner is
+still onboarding. Figures are in ₹ crore and exclude one-off services.</p>
+<table class="dt"><tr><th>Region</th><th class="num">Q2 (₹ cr)</th><th class="num">Q3 (₹ cr)</th><th class="num">Change</th><th>Comment</th></tr>
+<tr><td>North</td><td class="num">11.8</td><td class="num">13.1</td><td class="num">+11%</td><td>Two new enterprise accounts</td></tr>
+<tr><td>South</td><td class="num">14.9</td><td class="num">16.4</td><td class="num">+10%</td><td>Renewals ahead of plan</td></tr>
+<tr><td>East</td><td class="num">8.2</td><td class="num">8.6</td><td class="num">+5%</td><td>Channel partner ramping</td></tr>
+<tr><td>West</td><td class="num">13.0</td><td class="num">15.2</td><td class="num">+17%</td><td>Pricing change landed</td></tr></table>
+<div class="cap">Table 1. Revenue by region, Q2 vs Q3 2026.</div>
+<h3>2.1 What changed since Q2</h3>
+<ul><li>Usage-based pricing on the Team plan went live on 1 July.</li><li>Two enterprise accounts signed in the North.</li>
+<li>The East partner finished onboarding in September<span class="cursor"></span></li></ul>
+</div></div>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Q3 Business Review</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">4 pages · 1,284 words · 5 min ago</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>You</span><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>1 chart</span></div></div></div><div class="dc"><div class="th"><div class="dp"><div class="accent" style="background:#0d9488"></div><div class="dtitle">Vendor onboarding policy</div><div class="dsub">Procurement · version 3 · effective 1 November 2026</div>
+<h2>1. Purpose</h2><p>This policy sets out how new vendors are assessed, approved and onboarded, and who is responsible at each step.</p>
+<h2>2. Scope</h2><p>It applies to every vendor that processes customer data or receives more than ₹10 lakh a year.</p>
+<table class="dt"><tr><th>Tier</th><th>Review</th><th>Approver</th></tr><tr><td>1</td><td>Full security review</td><td>CISO</td></tr><tr><td>2</td><td>Questionnaire</td><td>Procurement</td></tr></table></div></div>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Vendor onboarding policy</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">9 pages · 3,902 words · 2 hours ago</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Anil Rao</span><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></svg>4 tables</span></div></div></div><div class="dc hover"><div class="th"><div class="dp"><div class="dtitle" style="font-size:30px">Meeting notes · 7 Oct</div><div class="dsub">Weekly product sync · 9 attendees</div>
+<h3>Decisions</h3><ul><li>Ship the onboarding checklist behind a flag on 14 Oct.</li><li>Move pricing page test to next sprint.</li></ul>
+<h3>Action items</h3><ul><li>☐ Anil: share churn cohort by Friday</li><li>☐ Meera: draft FAQ for usage-based pricing</li><li>☑ Priya: book leadership review</li></ul>
+<h3>Notes</h3><p>The team discussed the East partner ramp and agreed to review the pipeline weekly until it reaches plan.</p></div></div><div class="ov"><span class="btn sm primary">Open</span><span class="btn sm"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>PDF</span><span class="grow"></span><span class="btn sm icon" style="width:32px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Meeting notes · 7 Oct</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">1 page · 214 words · yesterday</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>You</span></div></div></div><div class="dc"><div class="th"><div class="dp"><div class="accent" style="background:#c2410c"></div><div class="dtitle">Pricing proposal</div><div class="dsub">Draft for discussion · Growth team</div>
+<h2>Summary</h2><p>Extend usage-based pricing from the Team plan to the Business plan in January, with a cap for predictability.</p>
+<div class="fig"><svg viewBox="0 0 610 260" width="100%" style="display:block;font-family:Geist,Noto Sans CJK SC,sans-serif"><line x1="46" x2="602" y1="222.0" y2="222.0" stroke="#e5e7eb"/><text x="38" y="226.0" font-size="11" text-anchor="end" fill="#6b7280">0</text><line x1="46" x2="602" y1="168.3" y2="168.3" stroke="#e5e7eb"/><text x="38" y="172.3" font-size="11" text-anchor="end" fill="#6b7280">20</text><line x1="46" x2="602" y1="114.6" y2="114.6" stroke="#e5e7eb"/><text x="38" y="118.6" font-size="11" text-anchor="end" fill="#6b7280">40</text><line x1="46" x2="602" y1="60.9" y2="60.9" stroke="#e5e7eb"/><text x="38" y="64.9" font-size="11" text-anchor="end" fill="#6b7280">60</text><rect x="76.2" y="109.2" width="40.5" height="112.8" rx="3" fill="#a5b0f0"/><rect x="120.7" y="85.0" width="40.5" height="137.0" rx="3" fill="#4250d5"/><text x="118.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">North</text><rect x="211.2" y="74.3" width="40.5" height="147.7" rx="3" fill="#a5b0f0"/><rect x="255.7" y="52.8" width="40.5" height="169.2" rx="3" fill="#4250d5"/><text x="253.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">South</text><rect x="346.2" y="138.7" width="40.5" height="83.3" rx="3" fill="#a5b0f0"/><rect x="390.7" y="125.3" width="40.5" height="96.7" rx="3" fill="#4250d5"/><text x="388.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">East</text><rect x="481.2" y="93.1" width="40.5" height="128.9" rx="3" fill="#a5b0f0"/><rect x="525.7" y="63.5" width="40.5" height="158.5" rx="3" fill="#4250d5"/><text x="523.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">West</text><rect x="60" y="6" width="11" height="11" rx="2" fill="#a5b0f0"/><text x="76" y="16" font-size="12" fill="#374151">FY25</text><rect x="122" y="6" width="11" height="11" rx="2" fill="#4250d5"/><text x="138" y="16" font-size="12" fill="#374151">FY26</text></svg></div><div class="cap c">Figure 1. Revenue impact by region (illustrative).</div></div></div>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Pricing proposal (draft)</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">3 pages · 960 words · 3 days ago</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>You</span><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>2 charts</span></div></div></div><div class="dc"><div class="th"><div class="dp"><div class="dtitle">Hiring plan H2</div><div class="dsub">People team · for budget approval</div>
+<h2>Open roles</h2><table class="dt"><tr><th>Team</th><th>Role</th><th>Start</th></tr><tr><td>Platform</td><td>Senior engineer ×2</td><td>Nov</td></tr><tr><td>Sales</td><td>AE, East</td><td>Dec</td></tr><tr><td>Support</td><td>Lead</td><td>Jan</td></tr></table>
+<h2>Budget</h2><p>The plan adds ₹2.1 crore of annual cost, 60% of it in platform engineering.</p></div></div>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Hiring plan H2</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">2 pages · 610 words · 5 days ago</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Meera Iyer</span></div></div></div><div class="dc"><div class="th"><div class="dp"><div class="dtitle">Customer workshop brief</div><div class="dsub">Pune · 21 November</div>
+<div class="photo warm" style="height:260px;margin:6px 0 12px"></div><p>Half-day workshop for three logistics customers on the new onboarding flow.</p></div></div>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Customer workshop brief</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">2 pages · 480 words · 9 Oct</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>You</span><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3-3a2 2 0 0 0-2.8 0L6 21"/></svg>3 images</span></div></div></div><div class="dc"><div class="th"><div class="dp"><div class="dtitle">Security review 2026</div><div class="dsub">Annual review · InfoSec</div>
+<h2>Findings</h2><ol><li>Rotate service keys every 90 days.</li><li>Enforce SSO for all admin users.</li></ol><div class="photo teal" style="height:200px"></div></div></div>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Security review 2026</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">6 pages · 2,210 words · 2 Oct</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>You</span><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3-3a2 2 0 0 0-2.8 0L6 21"/></svg>1 image</span></div></div></div><div class="dc"><div class="th"><div class="dp"><div class="dtitle ph">Untitled document</div><p class="ph" style="margin-top:14px">Start writing, or paste from Word or Google Docs…</p></div></div><span class="badge neutral" style="position:absolute;right:10px;top:10px;box-shadow:0 2px 6px rgb(0 0 0/.12)">Empty</span>
+<div class="body"><div class="row between"><span class="b truncate" style="font-size:14.5px">Untitled document</span><span class="subtle"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span></div>
+<div class="xs muted" style="margin-top:2px">Empty · Created 1 Oct</div><div class="row wrap" style="gap:6px;margin-top:8px"><span class="kind"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>You</span></div></div></div></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><span class="btn sm">Show more</span><span class="xs muted" style="margin-left:10px">12 per page · loaded from the server</span></div>
+</div></div></div><div class="mn" style="left:1192px;top:378px;width:200px">
+<div class="mi"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open</div><div class="mi"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/></svg>Rename</div><div class="mi hl"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Duplicate</div>
+<div class="mi"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download PDF</div><div style="height:1px;background:var(--border);margin:5px 2px"></div>
+<div class="mi" style="color:var(--destructive)"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete…</div></div><div class="ann" style="left:230px;top:176px">1</div><div class="ann" style="left:230px;top:62px">2</div><div class="ann" style="left:230px;top:380px">3</div><div class="ann" style="left:1412px;top:38px">4</div><div class="ann" style="left:1006px;top:38px">5</div><div class="ann" style="left:580px;top:78px">6</div><div class="ann" style="left:892px;top:78px">7</div><div class="ann" style="left:272px;top:218px">8</div><div class="ann" style="left:548px;top:430px">9</div><div class="ann" style="left:1094px;top:152px">10</div><div class="ann" style="left:1172px;top:392px">11</div><div class="ann" style="left:666px;top:776px">12</div></div></body></html>

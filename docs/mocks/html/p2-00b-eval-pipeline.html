@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Phase 2 evaluation pipeline</title>
+<link rel="stylesheet" href="../src/mock.css"></head><body><div class="frame tall"><style>
+.mp { position: absolute; z-index: 40; width: 452px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+.mp .hd { display: flex; align-items: center; gap: 8px; padding: 6px 8px 8px; }
+.mp .grp { font-size: 11px; font-weight: 600; color: var(--subtle-foreground); text-transform: uppercase; letter-spacing: .05em; padding: 10px 10px 4px; display: flex; gap: 6px; align-items: center; }
+.mrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; }
+.mrow.on { background: var(--primary-soft); outline: 1px solid var(--primary-line); }
+.mrow.hl { background: var(--muted); }
+.mrow.off { opacity: .45; }
+.mrow .nm { font-size: 13.5px; font-weight: 600; } .mrow .sub { font-size: 12px; color: var(--muted-foreground); margin-top: 1px; }
+.mrow .meta { text-align: right; font-size: 11.5px; color: var(--muted-foreground); white-space: nowrap; line-height: 1.35; }
+.pv { width: 26px; height: 26px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex: none; }
+.pv.sarvam { background: #e0662b; } .pv.groq { background: #1f1f23; } .pv.gemini { background: linear-gradient(135deg, #4285f4, #9b72cb 60%, #d96570); } .pv.auto { background: var(--primary); }
+.pv.sm { width: 20px; height: 20px; border-radius: 6px; font-size: 9.5px; }
+.tag { display: inline-flex; align-items: center; gap: 3px; height: 19px; padding: 0 6px; border-radius: 5px; font-size: 10.5px; font-weight: 600; background: var(--muted); color: var(--muted-foreground); white-space: nowrap; }
+.tag.rec { background: var(--success-soft); color: var(--success); } .tag.ai { background: var(--primary-soft); color: var(--primary); }
+.tag.warn { background: var(--warning); color: var(--warning-foreground); } .tag.err { background: var(--destructive-soft); color: var(--destructive); }
+.illus { position: absolute; z-index: 60; right: 16px; bottom: 12px; font-size: 11px; color: var(--annot); font-weight: 600; background: #fff; border: 1px dashed var(--annot); border-radius: 6px; padding: 3px 9px; }
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.tbl th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted-foreground); padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; background: #fafafa; }
+.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tbl tr.rec td { background: rgb(22 128 61 / 0.04); }
+.cell { width: 34px; height: 24px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.cell.p { background: rgb(22 128 61 / 0.14); color: var(--success); } .cell.h { background: #fdf0d5; color: var(--warning-foreground); }
+.cell.f { background: rgb(184 21 20 / 0.12); color: var(--destructive); } .cell.na { background: #f3f3f5; color: #b4b4bc; font-weight: 500; }
+.bar { height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; } .bar > i { display: block; height: 100%; border-radius: 3px; background: var(--primary); }
+.ring { width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+.ring > div { width: 74px; height: 74px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.iss { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #fff; }
+.iss.sel { border-color: var(--primary); outline: 1px solid var(--primary); }
+.sev { width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 5px; } .sev.major { background: #d08a16; } .sev.minor { background: #9ca3af; } .sev.blocker { background: var(--destructive); }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.stat .v { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin-top: 2px; }
+.ck { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; padding: 3px 0; }
+.ck .ok { color: var(--success); } .ck .no { color: var(--destructive); }
+.settings-nav .it { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; color: var(--muted-foreground); }
+.settings-nav .it.on { background: #ebebef; color: var(--foreground); font-weight: 600; }
+</style><style>
+.dg { position: relative; width: 1440px; height: 860px; background: #fff; }
+.dg h1 { position: absolute; left: 40px; top: 30px; } .dg .lead { position: absolute; left: 40px; top: 68px; color: var(--muted-foreground); font-size: 14px; max-width: 1100px; }
+.lane { position: absolute; border: 1px dashed #d4d4dc; border-radius: 14px; background: #fafafb; }
+.lane > .lt { position: absolute; left: 14px; top: 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle-foreground); }
+.nb { position: absolute; background: #fff; border: 1px solid #c9cbd6; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4; color: var(--muted-foreground); box-shadow: 0 1px 2px rgb(0 0 0/.04); }
+.nb b { display: block; color: var(--foreground); font-size: 13.5px; margin-bottom: 2px; }
+.nb.new { border: 1.5px solid var(--primary); background: #f7f8ff; } .nb.chg { border: 1.5px dashed var(--primary); }
+.nb .k { display: inline-block; font-size: 10px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; }
+.nb.ext { border-radius: 999px; text-align: center; padding: 12px 14px; }
+svg.wires { position: absolute; inset: 0; pointer-events: none; }
+.wl { position: absolute; font-size: 11px; color: var(--muted-foreground); background: #fff; padding: 0 4px; white-space: nowrap; }
+.legend { position: absolute; display: flex; gap: 16px; font-size: 12px; color: var(--muted-foreground); align-items: center; }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+</style><div class="dg"><h1>Phase 2 · Evaluation pipeline</h1>
+<p class="lead">The 14 quality cases run through the real agents on every candidate model. Case checks and the quality analyser score each output; the scorecard proposes the Recommended model per task, and a person approves it.</p>
+<div class="lane" style="left:30px;top:120px;width:1120px;height:190px"><span class="lt">1 · Run</span></div>
+<div class="lane" style="left:30px;top:330px;width:1120px;height:190px"><span class="lt">2 · Score</span></div>
+<div class="lane" style="left:30px;top:540px;width:1380px;height:200px"><span class="lt">3 · Decide</span></div>
+<div class="lane" style="left:1170px;top:120px;width:240px;height:400px"><span class="lt">AI providers</span></div>
+<div class="nb new" style="left:60px;top:170px;width:220px;height:110px"><b>Quality cases</b>QC-01 … QC-14 (typed TS objects) + fixtures + a holdout set for the release tier</div>
+<div class="nb new" style="left:330px;top:170px;width:220px;height:110px"><b>Eval runner</b>npm run eval · Vitest with its own config. Tiers: replay (CI) · smoke · release</div>
+<div class="nb chg" style="left:600px;top:170px;width:220px;height:110px"><b>Real agents</b>Outline · slides · chat, with production request settings from the catalog</div>
+<div class="nb " style="left:870px;top:170px;width:250px;height:110px"><b>Outputs</b>Outline, deck, operations, reply, steps, usage, latency, first-try validity</div>
+<div style="position:absolute;left:60px;top:378px;width:500px;font-size:13px;line-height:1.55;color:var(--muted-foreground)">
+<b style="color:var(--foreground)">Recorded for every output</b><br>First-try validity · correction rounds · slides that still failed · p50/p95 latency · tokens and cost · which model ran (and any fallback). Blocking cases and reliability decide whether a model is offered for a task; speed decides whether it can be recommended.</div>
+<div class="nb new" style="left:600px;top:380px;width:250px;height:110px"><b>Case checks (deterministic)</b>e.g. only slide 3 changed; exact chart values; 12 slides within 240 s</div>
+<div class="nb new" style="left:870px;top:380px;width:250px;height:110px"><b>Quality analyser</b>Rules R01–R16 + AI judge J1–J7. Judge always from another provider</div>
+<div class="nb new" style="left:60px;top:600px;width:200px;height:100px"><b>eval_runs / eval_results</b>Postgres + JSON artifacts. Synthetic data, no expiry</div>
+<div class="nb new" style="left:300px;top:600px;width:200px;height:100px"><b>Scorecard</b>Gates, score with 95% CI, p50/p95, cost (P2-05, P2-06)</div>
+<div class="nb new" style="left:540px;top:600px;width:200px;height:100px"><b>eval:recommend</b>Ranks passing models, proposes RECOMMENDED + fallback order</div>
+<div class="nb " style="left:780px;top:600px;width:200px;height:100px"><b>Pull request</b>A person reviews the evidence and merges</div>
+<div class="nb new" style="left:1020px;top:600px;width:170px;height:100px"><b>catalog.ts</b>RECOMMENDED per task</div>
+<div class="nb new" style="left:1230px;top:600px;width:160px;height:100px"><b>Model picker</b>'Recommended' badge, Auto routing</div>
+<div class="nb ext" style="left:1182px;top:244px;width:218px;height:82px"><b>Sarvam · Groq · Gemini</b>model under test</div>
+<div class="nb ext" style="left:1182px;top:396px;width:218px;height:78px"><b>Judge model</b>pinned, cross-provider</div>
+<svg class="wires" viewBox="0 0 1440 860"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8c8c96"/></marker></defs><polyline points="280,225 328,225" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="550,225 598,225" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="820,225 868,225" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="820,200 850,200 850,140 1160,140 1160,285 1188,285" fill="none" stroke="#8c8c96" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/><polyline points="960,280 960,320 725,320 725,378" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="995,280 995,378" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="1120,435 1188,435" fill="none" stroke="#8c8c96" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/><polyline points="725,490 725,520 160,520 160,598" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="995,490 995,530 160,530" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="260,650 298,650" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="500,650 538,650" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="740,650 778,650" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="980,650 1018,650" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/><polyline points="1190,650 1228,650" fill="none" stroke="#8c8c96" stroke-width="1.6"  marker-end="url(#ah)"/></svg>
+<span class="wl" style="left:990px;top:128px">model under test</span><span class="wl" style="left:1124px;top:418px">judge call</span><span class="wl" style="left:988px;top:628px">merge</span>
+<div class="legend" style="left:40px;top:770px;gap:28px"><span><b style="color:var(--foreground)">Replay</b> · every PR · recorded outputs · free · gates merges</span>
+<span><b style="color:var(--foreground)">Smoke</b> · nightly · recommended + first fallback · alerts on drops</span>
+<span><b style="color:var(--foreground)">Release</b> · on change · all candidates × 3 repeats · feeds recommendations</span></div>
+</div></div></body></html>

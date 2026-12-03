@@ -1,0 +1,22 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef0fb","primaryBorderColor":"#4250d5","primaryTextColor":"#141414","lineColor":"#8c8c8c","fontFamily":"Noto Sans CJK SC, Liberation Sans, sans-serif","fontSize":"15px"}}}%%
+gantt
+  title Phase 3 with two engineers: ≈ 19 working days + buffer (lines mark the start of each week)
+  dateFormat YYYY-MM-DD
+  axisFormat Week %U
+  tickInterval 1week
+  excludes weekends
+  section Engineer A · editor
+  M0 Editor + SSR-chart spike         :a0, 2023-01-02, 2d
+  M1 Model, storage & API             :a1, after a0, 4d
+  M3 Editor core                      :a3, after a1, 5d
+  M4 Tables, images & assets          :a4, after a3, 4d
+  M7 Hardening & hand-off             :a7, after a4, 2d
+  section Engineer B · list & PDF
+  M0 Chromium hosting spike           :b0, 2023-01-02, 2d
+  M6a Print renderer + PDF service    :b6, after b0, 4d
+  M2 Documents list & shell           :b2, after b6, 3d
+  M5 Charts                           :b5, after a3, 3d
+  M6b Export dialog & limits          :b6b, after a4, 2d
+  M7 Hardening & hand-off             :b7, after b6b, 2d
+  section Both
+  Buffer (≈15%)                       :buf, after b7, 3d

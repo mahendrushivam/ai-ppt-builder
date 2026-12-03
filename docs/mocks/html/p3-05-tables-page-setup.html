@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>P3-05 Editor: tables and page setup</title>
+<link rel="stylesheet" href="../src/mock.css"></head><body><div class="frame "><style>
+/* ---------- Phase 3: document pages (A4 at 96 dpi = 794 × 1123 px; scaled with CSS zoom) ---------- */
+.dp { width: 794px; height: 1123px; background: #fff; position: relative; overflow: hidden; flex: none;
+      box-shadow: 0 1px 3px rgb(0 0 0 / .10), 0 10px 30px -12px rgb(0 0 0 / .22); padding: 96px 92px 90px;
+      font-family: var(--serif); color: #1f2937; font-size: 14.5px; line-height: 1.62; }
+.dp.end { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 104px; }
+.dp .hdr, .dp .ftr { position: absolute; left: 92px; right: 92px; display: flex; justify-content: space-between; font: 11px var(--font); color: #9ca3af; letter-spacing: .02em; }
+.dp .hdr { top: 44px; } .dp .ftr { bottom: 44px; }
+.dp .dtitle { font: 700 36px/1.15 var(--font); letter-spacing: -0.02em; color: #111827; }
+.dp .dsub { font: 15px var(--font); color: #6b7280; margin: 8px 0 26px; }
+.dp .accent { width: 56px; height: 5px; border-radius: 3px; background: #4250d5; margin-bottom: 18px; }
+.dp h2 { font: 700 21px/1.3 var(--font); color: #111827; margin: 24px 0 8px; letter-spacing: -0.01em; }
+.dp h3 { font: 600 16px/1.35 var(--font); color: #111827; margin: 16px 0 6px; }
+.dp p { margin: 0 0 11px; }
+.dp ul, .dp ol { padding-left: 24px; margin: 0 0 11px; } .dp li { margin: 2px 0; }
+.dp blockquote { border-left: 3px solid #4250d5; padding: 2px 0 2px 14px; color: #374151; font-style: italic; margin: 0 0 11px; }
+.dp table.dt { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--font); margin: 6px 0 6px; }
+.dp table.dt th { background: #eef0fb; color: #312e81; text-align: left; padding: 7px 10px; font-weight: 600; border: 1px solid #dfe2f5; }
+.dp table.dt td { padding: 7px 10px; border: 1px solid #e5e7eb; }
+.dp table.dt td.num, .dp table.dt th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.dp .cap { font: 12px var(--font); color: #6b7280; margin: 4px 0 14px; }
+.dp .cap.c { text-align: center; }
+.dp .fig { border-radius: 4px; position: relative; }
+.dp .pb { border-top: 1px dashed #c7cbe6; margin: 14px 0; position: relative; }
+.dp .pb span { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); background: #fff; padding: 0 8px; font: 10.5px var(--font); color: #8b93e8; }
+.dp .sel { background: rgb(66 80 213 / .20); border-radius: 2px; }
+.dp .hl { background: #fff3a3; }
+.dp .lnk { color: #4250d5; text-decoration: underline; text-underline-offset: 2px; }
+.dp .cursor { display: inline-block; width: 1.5px; height: 1.1em; background: #111827; vertical-align: text-bottom; }
+.dp .ph { color: #b0b4c3; }
+.photo { border-radius: 4px; background: linear-gradient(160deg, #c7d2fe 0%, #a5b4fc 35%, #818cf8 60%, #3730a3 100%); position: relative; overflow: hidden; }
+.photo::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -30%; height: 70%; background: #312e81; border-radius: 50% 50% 0 0; opacity: .55; }
+.photo::after { content: ""; position: absolute; right: 18%; top: 16%; width: 60px; height: 60px; border-radius: 50%; background: #fde68a; opacity: .9; }
+.photo.warm { background: linear-gradient(160deg, #fed7aa 0%, #fdba74 40%, #f97316 75%, #9a3412 100%); }
+.photo.warm::before { background: #7c2d12; }
+.photo.teal { background: linear-gradient(160deg, #ccfbf1 0%, #5eead4 40%, #0d9488 75%, #134e4a 100%); }
+.photo.teal::before { background: #134e4a; }
+
+/* Selection chrome drawn over page content (editor layers) */
+.selbox { outline: 2px solid var(--primary); outline-offset: 3px; position: relative; }
+.hnd { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid var(--primary); border-radius: 2px; z-index: 3; }
+.ftb { position: absolute; z-index: 8; display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 4px; box-shadow: 0 10px 28px -8px rgb(0 0 0 / .25), 0 2px 6px rgb(0 0 0 / .06); font-family: var(--font); font-size: 12.5px; color: var(--foreground); white-space: nowrap; }
+.ftb .b { height: 28px; min-width: 28px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 6px; font-size: 12.5px; }
+.ftb .b.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.ftb .sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; }
+
+/* Editor chrome */
+.ed-shell { display: flex; height: 900px; }
+.ed-shell > .content { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.tb { height: 46px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1px; padding: 0 12px; flex: none; }
+.tb .b { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #27272a; flex: none; }
+.tb .b.on { background: var(--primary-soft); color: var(--primary); }
+.tb .b.w { width: auto; padding: 0 8px; gap: 5px; font-size: 13px; font-weight: 500; }
+.tb .sep { width: 1px; height: 22px; background: var(--border); margin: 0 6px; flex: none; }
+.tb .dd { height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; flex: none; justify-content: space-between; }
+.tb .dd.open { border-color: var(--primary); outline: 2px solid var(--primary-line); }
+.tb .sw { position: relative; } .tb .sw::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 3px; border-radius: 2px; background: var(--swc, #4250d5); }
+.ed-body { flex: 1; min-height: 0; display: flex; position: relative; }
+.outline { width: 232px; flex: none; background: #fff; border-right: 1px solid var(--border); padding: 14px 12px; overflow: hidden; display: flex; flex-direction: column; }
+.outline .hd { font-size: 12px; font-weight: 600; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; align-items: center; padding: 0 6px 8px; }
+.outline .oi { font-size: 13px; padding: 6px 8px; border-radius: 7px; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outline .oi.l2 { padding-left: 22px; color: var(--muted-foreground); font-size: 12.5px; }
+.outline .oi.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.canvas { flex: 1; min-width: 0; background: #ebebf0; position: relative; overflow: hidden; }
+.pagegap { position: absolute; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--subtle-foreground); }
+.rpanel { width: 352px; flex: none; background: #fff; border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+.rpanel .ph { height: 50px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--border); font-weight: 600; }
+.rpanel .pb { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.rpanel .sec { font-size: 12px; font-weight: 600; color: var(--muted-foreground); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.status { height: 30px; flex: none; background: #fff; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; padding: 0 14px; font-size: 12px; color: var(--muted-foreground); }
+.doc-rail { width: 60px; flex: none; height: 100%; background: #f9f9fa; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px; }
+.doc-rail .ri { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+.doc-rail .ri.on { background: #ebebef; }
+.doc-rail .ri.new span { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Menus used by the editor */
+.mn { position: absolute; z-index: 30; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 6px; box-shadow: 0 16px 40px -10px rgb(0 0 0 / .28), 0 2px 6px rgb(0 0 0 / .06); }
+.mn .mi { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; font-size: 13px; }
+.mn .mi.hl { background: var(--muted); } .mn .mi.on { background: var(--primary-soft); color: var(--primary); }
+.mn .kb { margin-left: auto; font-size: 11px; color: var(--subtle-foreground); font-family: var(--font); }
+.mn .grp { font-size: 11px; font-weight: 600; color: var(--subtle-foreground); text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px 4px; }
+
+/* Listing */
+.dgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.dc { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; position: relative; }
+.dc .th { height: 196px; background: #f1f1f4; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; display: flex; justify-content: center; padding-top: 16px; }
+.dc .th .dp { zoom: .27; box-shadow: 0 4px 18px rgb(0 0 0 / .18); }
+.dc .body { padding: 11px 14px 12px; }
+.dc.hover { box-shadow: 0 14px 30px -10px rgb(0 0 0 / .25); border-color: #d4d4dc; }
+.dc .ov { position: absolute; left: 0; right: 0; top: 0; height: 196px; background: linear-gradient(180deg, rgb(10 10 20 / 0) 35%, rgb(10 10 20 / .55) 100%); display: flex; align-items: flex-end; gap: 6px; padding: 10px; }
+.dc .kind { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 99px; background: var(--muted); font-size: 11.5px; color: var(--muted-foreground); }
+
+/* Template / option tiles */
+.tiles { display: grid; gap: 10px; }
+.tile { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 8px; display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 12px; }
+.tile.on { border-color: var(--primary); outline: 1px solid var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.mini { background: #fff; border: 1px solid #d9dbe6; border-radius: 3px; position: relative; display: flex; flex-direction: column; gap: 4px; padding: 7px 6px; }
+.mini i { display: block; height: 3px; border-radius: 2px; background: #cfd2de; }
+.mini i.h { height: 5px; background: #8b93e8; width: 60%; }
+.tile.on .mini { border-color: #aab1f0; }
+
+/* Dialogs */
+.scrim3 { position: absolute; inset: 0; background: rgb(10 10 20 / .42); z-index: 40; }
+.dlg { position: absolute; z-index: 45; background: #fff; border-radius: 16px; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .45); display: flex; flex-direction: column; overflow: hidden; }
+.dlg .dh { height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--border); flex: none; }
+.dlg .df { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-top: 1px solid var(--border); flex: none; }
+.ptab { display: inline-flex; gap: 4px; border-bottom: 1px solid var(--border); padding: 0 20px; }
+.ptab span { padding: 11px 12px; font-size: 13.5px; font-weight: 500; color: var(--muted-foreground); border-bottom: 2px solid transparent; display: inline-flex; gap: 6px; align-items: center; }
+.ptab span.on { color: var(--primary); border-color: var(--primary); font-weight: 600; }
+.imgres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.imgres .r { aspect-ratio: 4 / 3; border-radius: 8px; position: relative; overflow: hidden; }
+.imgres .r.on { outline: 3px solid var(--primary); outline-offset: 2px; }
+.imgres .r .ck { position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+/* States board cells */
+.cellcard { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; position: relative; min-height: 250px; }
+.savepill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; height: 28px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--border); background: #fff; }
+.progress3 { height: 6px; border-radius: 3px; background: var(--muted); overflow: hidden; } .progress3 i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+.kbdrow { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; padding: 5px 0; border-bottom: 1px solid #f1f1f3; }
+.kbdrow:last-child { border-bottom: 0; }
+.backlog { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 10px; font-weight: 700; letter-spacing: .02em; color: var(--annot); border: 1px dashed var(--annot); background: #fff; }
+</style><div class="ed-shell"><nav class="doc-rail"><div class="ri"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></div><div class="ri new"><span><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span></div><div class="ri" title="Home"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="ri" title="All presentations"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div><div class="ri on" title="Documents"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg></div><div class="ri" title="Search"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+<span class="grow"></span><span class="avatar">PS</span></nav><div class="content"><header class="topbar">
+  <span class="sm muted">Documents</span><span class="subtle">/</span>
+  <div class="input" style="height:32px;width:230px;border-color:transparent;font-weight:600;font-size:14px;padding:0 6px">Q3 Business Review</div>
+  <span class="save-state"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/><path d="m9.5 14 2 2 3.5-3.5"/></svg>Saved</span>
+  <span class="grow"></span>
+  <span class="btn ghost icon"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span class="btn ghost icon"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></span>
+  
+  <span class="btn sm"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Page setup</span>
+  <span class="btn sm primary"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Export PDF</span>
+</header><div class="tb">
+  <span class="dd" style="width:132px">Normal text<svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+  <span class="dd" style="width:118px;margin-left:6px"><span style="font-family:var(--font)">Geist</span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+  <span class="dd" style="width:58px;margin-left:6px">13<svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span class="sep"></span>
+  <span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4H9a3 3 0 0 0-2.83 4M14 12a4 4 0 0 1 0 8H6M4 12h16"/></svg></span>
+  <span class="b sw" style="--swc:#c2410c"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 16 6-12 6 12M8 12h8"/></svg></span><span class="b sw" style="--swc:#facc15"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></span><span class="sep"></span>
+  <span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12H3M17 18H3M21 6H3"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12H7M19 18H5M21 6H3"/></svg></span><span class="b on"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H9M21 18H7M21 6H3"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 18h18M3 6h18"/></svg></span>
+  <span class="b" title="Line spacing"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h10M11 12h10M11 18h10"/><path d="m3 8 3-3 3 3M3 16l3 3 3-3M6 5v14"/></svg></span><span class="sep"></span>
+  <span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12h11M10 18h11M10 6h11M4 10h2M4 6h1v4M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H11M21 18H11M21 6H11M7 8l-4 4 4 4"/></svg></span><span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H11M21 18H11M21 6H11M3 8l4 4-4 4"/></svg></span><span class="sep"></span>
+  <span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+  <span class="b w"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3-3a2 2 0 0 0-2.8 0L6 21"/></svg>Image</span><span class="b w"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>Chart</span><span class="b w on"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></svg>Table</span>
+  <span class="b" title="Page break (Ctrl+Enter)"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3M9 12h6M18 12h3"/><path d="M5 8V4h14v4M5 16v4h14v-4"/></svg></span>
+  <span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>
+  <span class="grow"></span>
+  <span class="b w" style="color:var(--muted-foreground)"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Find</span>
+</div>
+<div class="ed-body"><div class="canvas"><div style="position:absolute;left:0;right:0;top:-430px;display:flex;flex-direction:column;align-items:center;gap:26px"><div class="dp"><div class="ftr"><span>Confidential</span><span>Page 1 of 4</span></div>
+<div class="accent"></div><div class="dtitle">Q3 Business Review</div>
+<div class="dsub">Leadership review · prepared by Priya Sharma · 14 October 2026</div>
+<h2>1. Executive summary</h2>
+<p>Revenue grew 12% quarter on quarter to ₹53.3 crore, led by the West region after the pricing change in July. Gross margin held at 64%, and net revenue retention
+reached 118% as renewals in the South came in ahead of plan.</p>
+<p>Two risks need a decision this quarter: the <span class="hl">East channel partner is ramping slower than planned</span>, and the
+multi-region hosting launch depends on two platform hires that are still open. Section 4 proposes owners and dates.</p>
+<blockquote>“Q3 is the first quarter where every region grew. The task for Q4 is to keep that without adding headcount.”</blockquote>
+<h2>2. Revenue by region</h2>
+<p>Every region grew in Q3. West grew fastest after the pricing change; East grew least while its channel partner is
+still onboarding. Figures are in ₹ crore and exclude one-off services.</p>
+<table class="dt"><tr><th>Region</th><th class="num">Q2 (₹ cr)</th><th class="num">Q3 (₹ cr)</th><th class="num">Change</th><th>Comment</th></tr>
+<tr><td>North</td><td class="num">11.8</td><td class="num">13.1</td><td class="num">+11%</td><td>Two new enterprise accounts</td></tr>
+<tr><td>South</td><td class="num">14.9</td><td class="num" style="background:rgb(66 80 213 / .14);outline:2px solid var(--primary);outline-offset:-2px">16.4</td><td class="num" style="background:rgb(66 80 213 / .14)">+10%</td><td>Renewals ahead of plan</td></tr>
+<tr><td>East</td><td class="num">8.2</td><td class="num">8.6</td><td class="num">+5%</td><td>Channel partner ramping</td></tr>
+<tr><td>West</td><td class="num">13.0</td><td class="num">15.2</td><td class="num">+17%</td><td>Pricing change landed</td></tr></table>
+<div class="cap">Table 1. Revenue by region, Q2 vs Q3 2026.</div>
+<h3>2.1 What changed since Q2</h3>
+<ul><li>Usage-based pricing on the Team plan went live on 1 July.</li><li>Two enterprise accounts signed in the North.</li>
+<li>The East partner finished onboarding in September<span class="cursor"></span></li></ul>
+</div><div class="dp"><div class="hdr"><span>Q3 Business Review</span><span>Q3 2026</span></div><div class="ftr"><span>Confidential</span><span>Page 2 of 4</span></div>
+<h2 style="margin-top:0">3. Outlook for Q4</h2>
+<p>We expect every region to grow again in Q4, with West and South ahead. The plan assumes no new headcount outside
+platform, and the East partner reaching full pipeline by November.</p>
+<div class="fig" style="margin:6px 0 0"><svg viewBox="0 0 610 260" width="100%" style="display:block;font-family:Geist,Noto Sans CJK SC,sans-serif"><line x1="46" x2="602" y1="222.0" y2="222.0" stroke="#e5e7eb"/><text x="38" y="226.0" font-size="11" text-anchor="end" fill="#6b7280">0</text><line x1="46" x2="602" y1="168.3" y2="168.3" stroke="#e5e7eb"/><text x="38" y="172.3" font-size="11" text-anchor="end" fill="#6b7280">20</text><line x1="46" x2="602" y1="114.6" y2="114.6" stroke="#e5e7eb"/><text x="38" y="118.6" font-size="11" text-anchor="end" fill="#6b7280">40</text><line x1="46" x2="602" y1="60.9" y2="60.9" stroke="#e5e7eb"/><text x="38" y="64.9" font-size="11" text-anchor="end" fill="#6b7280">60</text><rect x="76.2" y="109.2" width="40.5" height="112.8" rx="3" fill="#a5b0f0"/><rect x="120.7" y="85.0" width="40.5" height="137.0" rx="3" fill="#4250d5"/><text x="118.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">North</text><text x="140.9" y="79.0" font-size="11" text-anchor="middle" fill="#111827" font-weight="600">51</text><rect x="211.2" y="74.3" width="40.5" height="147.7" rx="3" fill="#a5b0f0"/><rect x="255.7" y="52.8" width="40.5" height="169.2" rx="3" fill="#4250d5"/><text x="253.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">South</text><text x="275.9" y="46.8" font-size="11" text-anchor="middle" fill="#111827" font-weight="600">63</text><rect x="346.2" y="138.7" width="40.5" height="83.3" rx="3" fill="#a5b0f0"/><rect x="390.7" y="125.3" width="40.5" height="96.7" rx="3" fill="#4250d5"/><text x="388.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">East</text><text x="410.9" y="119.3" font-size="11" text-anchor="middle" fill="#111827" font-weight="600">36</text><rect x="481.2" y="93.1" width="40.5" height="128.9" rx="3" fill="#a5b0f0"/><rect x="525.7" y="63.5" width="40.5" height="158.5" rx="3" fill="#4250d5"/><text x="523.7" y="240" font-size="12" text-anchor="middle" fill="#4b5563">West</text><text x="546.0" y="57.5" font-size="11" text-anchor="middle" fill="#111827" font-weight="600">59</text><rect x="60" y="6" width="11" height="11" rx="2" fill="#a5b0f0"/><text x="76" y="16" font-size="12" fill="#374151">FY25</text><rect x="122" y="6" width="11" height="11" rx="2" fill="#4250d5"/><text x="138" y="16" font-size="12" fill="#374151">FY26</text></svg></div>
+<div class="cap c">Figure 1. Revenue by region, FY25 vs FY26 plan (₹ crore).</div>
+<h2>4. Risks and next steps</h2>
+<ol><li><b style="font-family:var(--font)">Multi-region hosting:</b> approve two platform hires by 31 October (owner: CTO).</li>
+<li><b style="font-family:var(--font)">East channel:</b> weekly pipeline review with the partner until it reaches plan.</li>
+<li><b style="font-family:var(--font)">Pricing:</b> extend usage-based pricing to the Business plan in January.</li></ol>
+</div></div>
+<div class="ftb" style="left:118px;top:126px">
+ <span class="b"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Row above</span><span class="b"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Row below</span><span class="b"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Column left</span><span class="b"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Column right</span>
+ <span class="sep"></span><span class="b on">Merge cells</span><span class="b">Split</span><span class="sep"></span><span class="b on"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Header row</span>
+ <span class="b"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg></span><span class="b" style="color:var(--destructive)"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span></div></div><aside class="rpanel"><div class="ph"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Page setup<span class="grow"></span><span class="btn ghost icon"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+<div class="pb" style="gap:13px">
+ <div><div class="sec"><span>Paper size</span></div><span class="seg" style="width:100%"><span class="on">A4 · 210 × 297 mm</span><span>Letter · 8.5 × 11 in</span></span></div>
+ <div><div class="sec"><span>Orientation</span></div><div class="row" style="gap:8px"><div class="tile on" style="flex:1"><div class="mini" style="width:30px;height:40px"><i class="h"></i><i></i><i style="width:80%"></i></div>Portrait</div><div class="tile" style="flex:1"><div class="mini" style="width:44px;height:30px"><i class="h"></i><i></i><i style="width:80%"></i></div>Landscape</div></div></div>
+ <div><div class="sec"><span>Margins</span></div><div class="tiles" style="grid-template-columns:repeat(3,1fr);gap:8px"><div class="tile on" style="padding:8px 4px"><div class="mini" style="width:34px;height:46px;padding:7px"><i class="h"></i><i></i><i></i></div><span>Normal</span><span class="xs" style="font-weight:400;color:var(--muted-foreground)">2.54 cm</span></div><div class="tile" style="padding:8px 4px"><div class="mini" style="width:34px;height:46px;padding:3px"><i class="h"></i><i></i><i></i></div><span>Narrow</span><span class="xs" style="font-weight:400;color:var(--muted-foreground)">1.27 cm</span></div><div class="tile" style="padding:8px 4px"><div class="mini" style="width:34px;height:46px;padding:11px"><i class="h"></i><i></i><i></i></div><span>Wide</span><span class="xs" style="font-weight:400;color:var(--muted-foreground)">5.08 cm</span></div></div></div>
+ <div><div class="sec"><span>Header</span><span class="row xs" style="gap:6px;font-weight:500">Not on first page<span class="toggle"></span></span></div>
+  <div class="row" style="gap:6px"><div class="input grow" style="height:32px;font-size:12.5px">Q3 Business Review</div><div class="input grow" style="height:32px;font-size:12.5px">Q3 2026</div></div></div>
+ <div><div class="sec"><span>Footer</span></div><div class="row" style="gap:6px"><div class="input grow" style="height:32px;font-size:12.5px">Confidential</div><span class="select" style="height:32px;width:150px"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>Page 1 of 4<svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div></div>
+ <div><div class="sec"><span>Theme</span><span class="xs subtle">fonts, heading colour, chart colours</span></div><div class="tiles" style="grid-template-columns:repeat(2,1fr);gap:8px"><div class="tile on" style="align-items:flex-start;padding:8px 10px"><span class="row" style="gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#4250d5"></span><b style="font-size:12.5px">Report</b></span><span class="xs" style="font-weight:400;color:var(--muted-foreground)">Geist / Serif</span></div><div class="tile" style="align-items:flex-start;padding:8px 10px"><span class="row" style="gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#111827"></span><b style="font-size:12.5px">Paper</b></span><span class="xs" style="font-weight:400;color:var(--muted-foreground)">Geist</span></div><div class="tile" style="align-items:flex-start;padding:8px 10px"><span class="row" style="gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#9f1239"></span><b style="font-size:12.5px">Editorial</b></span><span class="xs" style="font-weight:400;color:var(--muted-foreground)">Serif</span></div><div class="tile" style="align-items:flex-start;padding:8px 10px"><span class="row" style="gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#c2410c"></span><b style="font-size:12.5px">Sunset</b></span><span class="xs" style="font-weight:400;color:var(--muted-foreground)">Geist</span></div></div></div>
+ <div class="notice info" style="font-size:12px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>The editor and the PDF use the same page size, margins and styles, so what you see is what prints.</div>
+</div></aside></div><div class="status"><span>Page 1 of 4</span><span>1,284 words</span><span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Spelling: browser</span>
+<span class="grow"></span><span>A4 · margins Normal</span>
+<span class="row" style="gap:6px"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></svg><span style="width:80px;height:4px;background:var(--muted);border-radius:2px;position:relative;display:inline-block"><i style="position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--primary);border-radius:2px"></i></span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg><b style="color:var(--foreground);width:36px">100%</b></span>
+<span class="chip" style="height:22px"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Fit width</span></div></div></div><div style="position:absolute;left:627px;top:272px;width:3px;height:172px;background:var(--primary);z-index:7;border-radius:2px"></div><div class="tip" style="left:560px;top:452px;z-index:9">Drag to resize column</div><div class="ann" style="left:96px;top:214px">1</div><div class="ann" style="left:590px;top:470px">2</div><div class="ann" style="left:920px;top:230px">3</div><div class="ann" style="left:1296px;top:40px">4</div><div class="ann" style="left:1414px;top:188px">5</div><div class="ann" style="left:1414px;top:276px">6</div><div class="ann" style="left:1414px;top:392px">7</div><div class="ann" style="left:1414px;top:488px">8</div><div class="ann" style="left:1414px;top:560px">9</div><div class="ann" style="left:1414px;top:680px">10</div><div class="ann" style="left:1144px;top:86px">11</div></div></body></html>

@@ -1,0 +1,21 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef0fb","primaryBorderColor":"#4250d5","primaryTextColor":"#141414","lineColor":"#8c8c8c","fontFamily":"Noto Sans CJK SC, Liberation Sans, sans-serif","fontSize":"15px"}}}%%
+flowchart TD
+  A([Open the app]) --> B{Valid session<br/>cookie?}
+  B -- no --> S1["01 · Sign in / Create account<br/><i>errors & lockout: 02</i>"]
+  S1 -- "signed in (cookie set)" --> D
+  B -- yes --> D["03 · Home<br/>prompt + 3 recent presentations"]
+  SB[["Sidebar (10)<br/>New · Home · All · Search · Recents"]]
+  SB -.-> D
+  SB -. "View all" .-> L
+  SB -. "Recent item" .-> E
+  D -- "View all" --> L["03b · All presentations<br/>cards · search · filter · sort"]
+  L -- "open" --> E
+  D -- "Draft outline (streamed)" --> O["04 · Storyboard (refine draft)<br/>slide previews · edit · reorder"]
+  D -- "open a recent card" --> E
+  O -- "Generate N slides" --> G["05 · Live generation<br/>slides + activity stream in<br/><i>drop / busy / failed slide: 09</i>"]
+  G -- "done or stopped" --> E["06 · Editor<br/>chat · quick actions · manual edits<br/>saved in real time"]
+  E -- "Export" --> X["07 · Export dialog"]
+  X -- "Report (PDF)" --> R["08 · Report preview<br/>print / save as PDF"]
+  X -- "Slides PDF · PNG" --> F[[File downloaded]]
+  R -- "back" --> E
+  E -. "session expired (02)" .-> S1

@@ -1,0 +1,24 @@
+{
+ "short (2 pages, 2 charts)": {
+  "editorPages": 2,
+  "editableMs": 770,
+  "keys": 61,
+  "keyP50": 2.8,
+  "keyP95": 4.5,
+  "measureP50": 6.7,
+  "measureP95": 16.4,
+  "exportMs": 2109,
+  "pdf": "The exact PDF · 2 pages · 38 KB"
+ },
+ "25 pages, 50 charts": {
+  "editorPages": 25,
+  "editableMs": 1503,
+  "keys": 61,
+  "keyP50": 4.8,
+  "keyP95": 7,
+  "measureP50": 9.2,
+  "measureP95": 19.6,
+  "exportMs": 3170,
+  "pdf": "The exact PDF · 25 pages · 295 KB"
+ }
+}
