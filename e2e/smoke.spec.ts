@@ -14,7 +14,7 @@ test("existing screens: create an account, a blank presentation, and every scree
   // Typed, as a user does (fill() skips React's change event in Firefox over WebDriver BiDi).
   await page.getByLabel("Name").pressSequentially("Priya Sharma");
   await page.getByLabel("Email").pressSequentially(`smoke-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@example.com`);
-  await page.getByLabel("Password", { exact: true }).pressSequentially("correct horse battery");
+  await page.getByLabel("Password", { exact: true }).pressSequentially("zephyr-harbor-91");
   await page.getByRole("button", { name: "Create account" }).last().click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Priya");
 

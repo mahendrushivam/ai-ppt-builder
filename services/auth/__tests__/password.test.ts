@@ -3,10 +3,10 @@ import { hashPassword, verifyPassword } from "../password";
 
 describe("password hashing", () => {
   test("verifies the right password and rejects a wrong one", async () => {
-    const hash = await hashPassword("correct horse battery");
+    const hash = await hashPassword("zephyr-harbor-91");
 
     expect(hash).toMatch(/^scrypt\$32768\$8\$3\$[\w-]{22}\$[\w-]{86}$/);
-    expect(await verifyPassword("correct horse battery", hash)).toBe(true);
+    expect(await verifyPassword("zephyr-harbor-91", hash)).toBe(true);
     expect(await verifyPassword("correct horse batterY", hash)).toBe(false);
   });
 
@@ -15,11 +15,11 @@ describe("password hashing", () => {
   });
 
   test("never matches a malformed or tampered hash", async () => {
-    const hash = await hashPassword("correct horse battery");
+    const hash = await hashPassword("zephyr-harbor-91");
     const parts = hash.split("$");
 
-    expect(await verifyPassword("correct horse battery", "plain-text")).toBe(false);
-    expect(await verifyPassword("correct horse battery", ["scrypt", 2 ** 30, 8, 3, parts[4], parts[5]].join("$"))).toBe(false);
-    expect(await verifyPassword("correct horse battery", ["scrypt", 1000, 8, 3, parts[4], parts[5]].join("$"))).toBe(false);
+    expect(await verifyPassword("zephyr-harbor-91", "plain-text")).toBe(false);
+    expect(await verifyPassword("zephyr-harbor-91", ["scrypt", 2 ** 30, 8, 3, parts[4], parts[5]].join("$"))).toBe(false);
+    expect(await verifyPassword("zephyr-harbor-91", ["scrypt", 1000, 8, 3, parts[4], parts[5]].join("$"))).toBe(false);
   });
 });

@@ -3,7 +3,7 @@ DO $$
 DECLARE n int;
 BEGIN
   -- M7 finding: an account whose document still uses an image must be deletable in one statement.
-  INSERT INTO users (id, email, name, password_hash) VALUES ('00000000-0000-0000-0000-0000000000c3', 'meera@example.com', 'Meera', 'scrypt$example');
+  INSERT INTO users (id, email, name, password_hash) VALUES ('00000000-0000-0000-0000-0000000000c3', 'user-c@example.com', 'Meera', 'scrypt$example');
   INSERT INTO documents (id, user_id, doc) VALUES ('doc_meeradoc0001', '00000000-0000-0000-0000-0000000000c3', '{"id":"doc_meeradoc0001","title":"Meera"}');
   INSERT INTO assets (id, user_id, mime_type, byte_size, sha256, width, height, bytes, source) VALUES ('asset_meeraimage000001', '00000000-0000-0000-0000-0000000000c3', 'image/png', 4, repeat('9', 64), 1, 1, '\x89504e47', 'upload');
   INSERT INTO document_assets VALUES ('doc_meeradoc0001', 'asset_meeraimage000001', '00000000-0000-0000-0000-0000000000c3');

@@ -30,10 +30,10 @@ describe("signing in", () => {
     const { onSignedIn, user } = renderScreen();
 
     await user.type(screen.getByLabelText("Email"), `  ${testEmail("Priya", "Acme.io")} `);
-    await user.type(screen.getByLabelText("Password"), "correct horse battery");
+    await user.type(screen.getByLabelText("Password"), "zephyr-harbor-91");
     await user.click(screen.getByRole("button", { name: "Sign in" }));
 
-    expect(requests).toEqual([{ email: PRIYA_EMAIL, password: "correct horse battery", remember: true }]);
+    expect(requests).toEqual([{ email: PRIYA_EMAIL, password: "zephyr-harbor-91", remember: true }]);
     expect(onSignedIn).toHaveBeenCalledWith("/decks/deck_abcdefabcdef");
   });
 
@@ -68,7 +68,7 @@ describe("signing in", () => {
     const { user } = renderScreen();
 
     await user.type(screen.getByLabelText("Email"), PRIYA_EMAIL);
-    await user.type(screen.getByLabelText("Password"), "correct horse battery");
+    await user.type(screen.getByLabelText("Password"), "zephyr-harbor-91");
     await user.click(screen.getByRole("button", { name: "Sign in" }));
 
     expect(screen.getByRole("button", { name: "Signing in…" })).toBeDisabled();
@@ -106,7 +106,7 @@ describe("creating an account", () => {
 
     await user.type(screen.getByLabelText("Name"), "Priya Sharma");
     await user.type(screen.getByLabelText("Email"), PRIYA_EMAIL);
-    await user.type(screen.getByLabelText("Password"), "correct horse battery");
+    await user.type(screen.getByLabelText("Password"), "zephyr-harbor-91");
     await user.click(screen.getByRole("button", { name: "Create account" }));
 
     expect(await screen.findByText("An account with this email already exists. Sign in instead.")).toBeInTheDocument();

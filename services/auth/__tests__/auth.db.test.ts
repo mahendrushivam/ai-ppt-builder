@@ -23,7 +23,7 @@ function cookieFrom(response: Response): string {
   return (response.headers.get("set-cookie") ?? "").split(";")[0];
 }
 
-const PRIYA = { name: "Priya Sharma", email: `  ${testEmail("Priya", "Acme.io")} `, password: "correct horse battery", remember: true };
+const PRIYA = { name: "Priya Sharma", email: `  ${testEmail("Priya", "Acme.io")} `, password: "zephyr-harbor-91", remember: true };
 
 describe("sign-up", () => {
   test("creates the account, signs the user in and remembers them for 7 days", async () => {
@@ -36,7 +36,7 @@ describe("sign-up", () => {
 
     const [row] = await db.select().from(users);
     expect(row.email).toBe(PRIYA_EMAIL);
-    expect(row.passwordHash).not.toContain("correct horse battery");
+    expect(row.passwordHash).not.toContain("zephyr-harbor-91");
   });
 
   test("without 'keep me signed in' sets a browser-session cookie (no Max-Age)", async () => {

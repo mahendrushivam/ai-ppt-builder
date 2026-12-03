@@ -41,7 +41,7 @@ describe("document content validation", () => {
     for (const href of ["javascript:alert(1)", "data:text/html,x", "file:///etc/passwd", "vbscript:x"]) {
       expect(issuesOf(doc(p("x", [{ type: "link", attrs: { href } }])))).toEqual([expect.stringMatching(/links must start with/)]);
     }
-    expect(issuesOf(doc(p("x", [{ type: "link", attrs: { href: "mailto:a@b.co" } }])))).toEqual([]);
+    expect(issuesOf(doc(p("x", [{ type: "link", attrs: { href: "mailto:user@example.com" } }])))).toEqual([]);
   });
 
   test("rejects images that aren't an asset reference", () => {

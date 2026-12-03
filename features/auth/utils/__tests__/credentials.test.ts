@@ -22,7 +22,7 @@ describe("credentials", () => {
   });
 
   test("new passwords need 10 characters and can't be a common password", () => {
-    expect(passwordRules("correct horse battery").every((rule) => rule.met)).toBe(true);
+    expect(passwordRules("zephyr-harbor-91").every((rule) => rule.met)).toBe(true);
     expect(passwordRules("Password123").find((rule) => rule.label.startsWith("Not"))?.met).toBe(false);
     expect(signUpRequestSchema.safeParse({ name: "P", email: testEmail("p", "a.io"), password: "short" }).success).toBe(false);
   });

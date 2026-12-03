@@ -4,7 +4,7 @@ import { expect, type Page } from "@playwright/test";
 /** Signs up a fresh user in this page's browser context (the session cookie is set for the page). */
 export async function signUp(page: Page): Promise<void> {
   const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
-  const response = await page.request.post("/api/auth/sign-up", { data: { name: "Priya Sharma", email, password: "correct horse battery" }, headers: { origin: origin() } });
+  const response = await page.request.post("/api/auth/sign-up", { data: { name: "Priya Sharma", email, password: "zephyr-harbor-91" }, headers: { origin: origin() } });
   expect(response.status()).toBe(201);
 }
 

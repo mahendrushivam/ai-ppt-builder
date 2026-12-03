@@ -51,7 +51,7 @@ beforeEach(async () => {
   // A fresh user per test: sign out (a new cookie) by signing up again.
   await driver.get(`${BASE}/sign-in`);
   const email = `wd-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
-  const status = await api("POST", "/api/auth/sign-up", { name: "Priya Sharma", email, password: "correct horse battery" });
+  const status = await api("POST", "/api/auth/sign-up", { name: "Priya Sharma", email, password: "zephyr-harbor-91" });
   expect(status.status).toBe(201);
 }, 60_000);
 
@@ -336,7 +336,7 @@ describe(`Phase 3 documents in ${BROWSER} (WebDriver)`, () => {
     });
     await (await labelled("form", "Name")).sendKeys("Priya Sharma");
     await (await labelled("form", "Email")).sendKeys(`wd-smoke-${Date.now()}@example.com`);
-    await (await labelled("form", "Password")).sendKeys("correct horse battery");
+    await (await labelled("form", "Password")).sendKeys("zephyr-harbor-91");
     const submit = await waitFor("the submit button", async () => (await driver.findElements(By.xpath("//form//button[@type='submit']")))[0]);
     await submit.click();
     await waitFor("the home page", async () => (await textOf("h1")).includes("Priya"));

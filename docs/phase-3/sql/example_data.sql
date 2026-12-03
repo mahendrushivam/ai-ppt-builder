@@ -1,8 +1,8 @@
 -- Example data for the Phase 3 proposal: one user with a document that uses an uploaded image and an imported photo,
 -- an unused old upload (for the retention query), a second user, and two PDF exports.
 INSERT INTO users (id, email, name, password_hash) VALUES
-  ('00000000-0000-0000-0000-0000000000a1', 'priya@example.com', 'Priya Sharma', 'scrypt$example'),
-  ('00000000-0000-0000-0000-0000000000b2', 'anil@example.com', 'Anil Rao', 'scrypt$example');
+  ('00000000-0000-0000-0000-0000000000a1', 'user-a@example.com', 'Priya Sharma', 'scrypt$example'),
+  ('00000000-0000-0000-0000-0000000000b2', 'user-b@example.com', 'Anil Rao', 'scrypt$example');
 
 INSERT INTO documents (id, user_id, doc, version, created_by, updated_by, plain_text, excerpt, word_count, page_estimate) VALUES
   ('doc_q3review0001', '00000000-0000-0000-0000-0000000000a1',
